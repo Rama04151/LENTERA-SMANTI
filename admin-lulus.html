@@ -9,10 +9,10 @@
 
   <style>
     :root {
-      --bg: #0b132b;
-      --card: #1c2541;
-      --gold: #fbc02d;
-      --muted: #94a3b8;
+      --bg: #080610;
+      --card: #171222;
+      --gold: #a78bfa;
+      --muted: #b6accb;
       --danger: #ef4444;
       --border: rgba(255,255,255,.08);
     }
@@ -29,9 +29,14 @@
       color: white;
     }
 
-    .container {
+     .container {
       max-width: 1200px;
       margin: auto;
+    }
+
+    @media (min-width: 900px) {
+      body { padding: 28px 36px; }
+      .container { max-width: 1400px; }
     }
 
     .card {
@@ -48,6 +53,33 @@
       align-items: center;
       gap: 15px;
       flex-wrap: wrap;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .logo-small {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      padding: 3px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f5eaff, #d8b4fe);
+      border: 1px solid rgba(245, 234, 255, .85);
+      box-shadow: 0 3px 12px rgba(167, 139, 250, .18);
+    }
+
+    .header .btn-secondary {
+      flex: 0 0 auto;
+      min-width: 150px;
+      min-height: 42px;
+      padding: 11px 18px;
+      white-space: nowrap;
     }
 
     h1 {
@@ -98,8 +130,8 @@
     }
 
     .btn-gold {
-      background: var(--gold);
-      color: #0b132b;
+      background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+      color: #080610;
     }
 
     .btn-secondary {
@@ -127,7 +159,7 @@
     }
 
     .stat {
-      background: rgba(11,19,43,.55);
+      background: rgba(8,6,16,.55);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 17px;
@@ -254,19 +286,21 @@
 
     <div class="header">
 
-      <div>
-        <h1>🎓 Data Siswa Lulus</h1>
-
-        <p class="subtitle">
-          Arsip dan pengelolaan data siswa yang sudah berstatus Lulus.
-        </p>
+      <div class="header-brand">
+        <img src="./logo-lentera.png" alt="Logo LENTERA" class="logo-small">
+        <div>
+          <h1>Data Siswa Lulus</h1>
+          <p class="subtitle">
+            Arsip dan pengelolaan data siswa yang sudah berstatus Lulus.
+          </p>
+        </div>
       </div>
 
       <button
         class="btn-secondary"
         onclick="window.location.href='admin.html'"
       >
-        ← Kembali
+        ← Kembali ke Admin
       </button>
 
     </div>
