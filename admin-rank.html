@@ -276,12 +276,12 @@ td.net.negative{
   }
 
 }
-<style>
 :root{--bg:#080e1d;--card:#111d32;--gold:#f5c451;--muted:#91a1ba;--border:#ffffff18}
 body{background:radial-gradient(ellipse at 10% 0%,#f5c45112,transparent 35%),var(--bg)}
 .card{box-shadow:0 8px 24px #0003}
-.logo{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#ffe49a,#d99b24);font-size:25px;box-shadow:0 5px 18px #f5c45138;border:1px solid #ffffff70;position:relative}
-.logo:after{content:"";position:absolute;width:38px;height:38px;border:1px solid #17203338;border-radius:12px;transform:rotate(45deg)}
+/* Logo disamakan dengan admin-login.html */
+.logo{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:linear-gradient(135deg,#fbc02d,#d48806);color:#0b132b;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;box-shadow:0 4px 15px #fbc02d40;border:0;position:static}
+.logo:after{display:none}
 .head h1{letter-spacing:-.5px}.back{background:#f5c4511f;color:#ffe29a;border:1px solid #f5c45140}
 .section-heading{display:flex;align-items:center;gap:9px;color:#ffe29a!important;font-size:16px}
 .filters input,.filters select{min-height:42px;border-radius:10px;background:#0a1427}
@@ -289,8 +289,7 @@ body{background:radial-gradient(ellipse at 10% 0%,#f5c45112,transparent 35%),var
 tbody tr:nth-child(even){background:#ffffff05}
 .print-btn{background:linear-gradient(135deg,#1d9d75,#117454);color:white;border:1px solid #34d39955}
 @media(hover:hover) and (pointer:fine){button,.back{transition:filter .15s ease,transform .15s ease}button:hover,.back:hover{filter:brightness(1.08);transform:translateY(-1px)}}
-@media(max-width:520px){.logo{width:45px;height:45px;font-size:21px}.actions button{flex:1 1 130px;font-size:11px}}
-</style></style>
+@media(max-width:520px){.logo{width:48px;height:48px;flex-basis:48px;font-size:22px}.actions button{flex:1 1 130px;font-size:11px}}
 </head>
 
 <body>
@@ -480,7 +479,15 @@ tbody tr:nth-child(even){background:#ffffff05}
       onclick="resetF()"
     >
       ↺ Reset
-    <button class="print-btn" onclick="printTop10()">▣ Cetak PDF Top 10</button>\n\n  </button>
+    </button>
+
+    <button
+      class="print-btn"
+      type="button"
+      onclick="printTop10()"
+    >
+      ▣ Cetak PDF Top 10
+    </button>
 
   </div>
 
@@ -1550,7 +1557,7 @@ function printTop10(){
  const safe=x=>String(x??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
  const tr=top.map((s,i)=>'<tr><td>'+(i+1)+'</td><td>'+safe(s.nama)+'</td><td>'+safe(s.nisn)+'</td><td>'+safe(s.kelas)+'</td><td>+'+s.reward+'</td><td>-'+s.violation+'</td><td><b>'+(s.net>0?'+':'')+s.net+'</b></td></tr>').join('');
  const w=window.open('','_blank');if(!w){alert('Izinkan pop-up browser untuk mencetak PDF.');return;}
- w.document.write('<!doctype html><html><head><meta charset="UTF-8"><title>Top 10 Ranking LENTERA SMANTI</title><style>body{font-family:Arial;padding:25px;color:#172033}.brand{display:flex;gap:12px;align-items:center;border-bottom:3px solid #d9a52e;padding-bottom:15px}.mark{background:#f5c451;border-radius:12px;padding:12px;font-size:22px;font-weight:bold}h1{font-size:20px;margin:0}.sub{font-size:10px;color:#98701b;letter-spacing:1px;margin-top:5px}h2{font-size:16px;margin-top:24px}p{font-size:10px;color:#64748b}table{width:100%;border-collapse:collapse}th,td{border:1px solid #d5dce6;padding:9px 7px;text-align:left;font-size:10px}th{background:#17243a;color:white}tr:nth-child(even){background:#f4f6f9}@page{size:A4;margin:14mm}@media print{body{padding:0}}</style></head><body><div class="brand"><div class="mark">L</div><div><h1>LENTERA SMANTI</h1><div class="sub">SISTEM INFORMASI SISWA • SMAN 3 TEBAS</div></div></div><h2>10 Peringkat Teratas Siswa</h2><p>Berdasarkan poin bersih tertinggi • Dicetak: '+new Date().toLocaleString('id-ID')+'</p><table><thead><tr><th>Rank</th><th>Nama</th><th>NISN</th><th>Kelas</th><th>Penghargaan</th><th>Pelanggaran</th><th>Poin Bersih</th></tr></thead><tbody>'+tr+'</tbody></table><p>Rekap ranking poin siswa • LENTERA SMANTI</p><script>window.onload=function(){window.print()}<\/script></body></html>');
+ w.document.write('<!doctype html><html><head><meta charset="UTF-8"><title>Top 10 Ranking LENTERA SMANTI</title><style>body{font-family:Arial;padding:25px;color:#172033}.brand{display:flex;gap:12px;align-items:center;border-bottom:3px solid #d9a52e;padding-bottom:15px}.mark{background:#f5c451;border-radius:12px;padding:12px;font-size:22px;font-weight:bold}h1{font-size:20px;margin:0}.sub{font-size:10px;color:#98701b;letter-spacing:1px;margin-top:5px}h2{font-size:16px;margin-top:24px}p{font-size:10px;color:#64748b}table{width:100%;border-collapse:collapse}th,td{border:1px solid #d5dce6;padding:9px 7px;text-align:left;font-size:10px}th{background:#17243a;color:white}tr:nth-child(even){background:#f4f6f9}@page{size:A4;margin:14mm}@media print{body{padding:0}}</style></head><body><div class="brand"><div class="mark">L</div><div><h1>LENTERA SMANTI</h1><div class="sub">Laporan Evaluasi dan Catatan Rekam Jejak Siswa • SMAN 3 TEBAS</div></div></div><h2>10 Peringkat Teratas Siswa</h2><p>Berdasarkan poin bersih tertinggi • Dicetak: '+new Date().toLocaleString('id-ID')+'</p><table><thead><tr><th>Rank</th><th>Nama</th><th>NISN</th><th>Kelas</th><th>Penghargaan</th><th>Pelanggaran</th><th>Poin Bersih</th></tr></thead><tbody>'+tr+'</tbody></table><p>Rekap ranking poin siswa • LENTERA SMANTI</p><script>window.onload=function(){window.print()}<\/script></body></html>');
  w.document.close();
 }
 load();
