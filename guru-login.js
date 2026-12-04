@@ -1,3 +1,20 @@
+
+/* Isi username terakhir yang berhasil login; password tidak pernah disimpan. */
+const usernameInput = document.getElementById("username");
+const lastGuruUsername = localStorage.getItem("lentera_guru_last_username");
+if (lastGuruUsername) usernameInput.value = lastGuruUsername;
+
+/* Tombol lihat/tutup password */
+const passwordInput = document.getElementById("password");
+const togglePasswordButton = document.getElementById("togglePassword");
+togglePasswordButton.addEventListener("click", function () {
+  const show = passwordInput.type === "password";
+  passwordInput.type = show ? "text" : "password";
+  togglePasswordButton.textContent = show ? "🙈" : "👁";
+  togglePasswordButton.setAttribute("aria-label", show ? "Tutup password" : "Lihat password");
+  togglePasswordButton.setAttribute("aria-pressed", String(show));
+});
+
 const guruLoginForm =
   document.getElementById(
     "guruLoginForm"
@@ -92,6 +109,9 @@ guruLoginForm.addEventListener(
         return;
       }
 
+
+      // Simpan hanya username dari login yang berhasil (tanpa password).
+      localStorage.setItem("lentera_guru_last_username", username);
 
       sessionStorage.setItem(
         "lentera_guru_session",
