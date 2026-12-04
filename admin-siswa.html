@@ -12,15 +12,15 @@
 
   <style>
     :root {
-      --bg-dark: #0b132b;
-      --card-bg: #1c2541;
-      --accent-gold: #fbc02d;
-      --accent-gold-hover: #f57f17;
-      --gold-glow: rgba(251, 192, 45, 0.25);
+      --bg-dark: #080610;
+      --card-bg: #171222;
+      --accent-gold: #a78bfa;
+      --accent-gold-hover: #8b5cf6;
+      --gold-glow: rgba(167, 139, 250, 0.20);
       --text-main: #ffffff;
-      --text-muted: #94a3b8;
+      --text-muted: #b6accb;
       --border-color: rgba(255, 255, 255, 0.08);
-      --input-bg: rgba(11, 19, 43, 0.7);
+      --input-bg: rgba(8, 6, 16, 0.7);
       --danger-color: #ef4444;
       --success-color: #10b981;
     }
@@ -41,8 +41,8 @@
       align-items: flex-start;
       padding: 20px;
       background-image: 
-        radial-gradient(circle at 10% 20%, rgba(251, 192, 45, 0.06) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(28, 37, 65, 0.6) 0%, transparent 50%);
+        radial-gradient(circle at 10% 20%, rgba(167, 139, 250, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(23, 18, 34, 0.6) 0%, transparent 50%);
     }
 
     .dashboard-container {
@@ -72,10 +72,15 @@
     .logo-small {
       width: 48px;
       height: 48px;
-      background: linear-gradient(135deg, var(--accent-gold), #d48806);
-      color: #0b132b;
+      background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+      color: #080610;
       font-weight: 800;
-      font-size: 22px;
+      font-size: 0;
+      background-image: url('./logo-lentera.png');
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      border: 1px solid rgba(245, 234, 255, 0.8);
+      box-shadow: 0 3px 12px rgba(167, 139, 250, 0.18);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -108,8 +113,8 @@
     .welcome {
       margin-top: 20px;
       margin-bottom: 20px;
-      background: linear-gradient(135deg, rgba(251, 192, 45, 0.08), rgba(255, 255, 255, 0.02));
-      border: 1px solid rgba(251, 192, 45, 0.2);
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.08), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(167, 139, 250, 0.2);
       padding: 16px 20px;
       border-radius: 16px;
     }
@@ -231,8 +236,8 @@
       padding: 12px;
       border: none;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-gold), #d48806);
-      color: #0b132b;
+      background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+      color: #080610;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
@@ -241,9 +246,9 @@
     }
 
     .logout-button:hover {
-      background: linear-gradient(135deg, #ffd54f, var(--accent-gold));
+      background: linear-gradient(135deg, #c4b5fd, var(--accent-gold));
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(251, 192, 45, 0.4);
+      box-shadow: 0 6px 20px rgba(167, 139, 250, 0.35);
     }
 
     .logout-button:active {
@@ -340,8 +345,8 @@
     }
 
     .modal-actions button:last-child {
-      background: linear-gradient(135deg, var(--accent-gold), #d48806);
-      color: #0b132b;
+      background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+      color: #080610;
       box-shadow: 0 4px 15px var(--gold-glow);
     }
 
@@ -551,6 +556,19 @@
     transform: translateY(0) scale(1);
   }
 }
+
+    @media (min-width: 900px) {
+      body { padding: 28px 36px; }
+      .dashboard-container { max-width: 1180px; }
+      .dashboard-card { padding: 34px; }
+      #studentList {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 16px;
+      }
+      .history-section { min-width: 0; }
+    }
   </style>
 </head>
 
@@ -559,6 +577,15 @@
   <main class="dashboard-container">
 
     <section class="dashboard-card">
+
+      <button
+        type="button"
+        class="logout-button secondary"
+        onclick="window.location.href='admin.html'"
+        style="margin-bottom: 16px;"
+      >
+        ← Kembali ke Admin
+      </button>
 
       <div class="dashboard-header">
         <div class="logo-small">L</div>
@@ -603,15 +630,6 @@
       </div>
 
       <div id="studentList"></div>
-
-      <button
-        type="button"
-        class="logout-button secondary"
-        onclick="window.location.href='admin.html'"
-        style="margin-top: 10px;"
-      >
-        ← Kembali
-      </button>
 
     </section>
 
