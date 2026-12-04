@@ -252,6 +252,17 @@
       color: #c4b5fd;
     }
 
+  
+    .logo-image {
+      display: block;
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+    @media (max-width: 480px) {
+      .logo-image { width: 68px; height: 68px; }
+    }
   </style>
 </head>
 <body>
@@ -260,7 +271,7 @@
     <div class="login-card">
 
       <div class="logo">
-        <div class="logo-circle">L</div>
+        <img class="logo-image" src="logo-lentera.png" alt="Logo LENTERA SMANTI">
       </div>
 
       <h1>LENTERA SMANTI</h1>
