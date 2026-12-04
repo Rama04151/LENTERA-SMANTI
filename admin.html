@@ -90,13 +90,21 @@
   }
 
   .welcome::after {
-    content: "L";
+    content: "";
     position: absolute;
     right: 28px;
-    top: -42px;
-    font-size: 180px;
-    font-weight: 800;
-    color: rgba(245, 189, 69, 0.06);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 92px;
+    height: 92px;
+    background-color: #eadcfb;
+    background-image: url("./logo-lentera.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 82% 82%;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(139, 92, 246, 0.18);
     pointer-events: none;
   }
 
@@ -336,12 +344,10 @@
       margin-bottom: 20px;
     }
     .welcome::after {
-      transform: translateY(-50%);
-      background-size: 44px 44px, cover;
-      width: 64px;
-      height: 64px;
-      right: 14px;
-      top: 50%;
+      width: 58px;
+      height: 58px;
+      right: 12px;
+      background-size: 82% 82%;
     }
     .welcome h2 {
       font-size: 19px;
