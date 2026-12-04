@@ -18,14 +18,14 @@
   <style>
 
     :root {
-      --bg-dark: #0b132b;
-      --card-bg: #1c2541;
+      --bg-dark: #080610;
+      --card-bg: #171222;
 
-      --accent-gold: #fbc02d;
-      --accent-gold-hover: #f57f17;
+      --accent-gold: #a78bfa;
+      --accent-gold-hover: #8b5cf6;
 
       --text-main: #ffffff;
-      --text-muted: #94a3b8;
+      --text-muted: #b6accb;
 
       --border-color:
         rgba(255,255,255,0.08);
@@ -56,12 +56,12 @@
       background:
         radial-gradient(
           circle at 10% 20%,
-          rgba(251,192,45,0.06),
+          rgba(167,139,250,0.06),
           transparent 40%
         ),
         radial-gradient(
           circle at 90% 80%,
-          rgba(28,37,65,0.6),
+          rgba(23,18,34,0.6),
           transparent 50%
         ),
 
@@ -144,10 +144,33 @@
 
     }
 
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .logo-lentera {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      padding: 3px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f5eaff, #d8b4fe);
+      border: 1px solid rgba(245,234,255,.85);
+      box-shadow: 0 3px 12px rgba(167,139,250,.18);
+    }
+
+    .page-header h1 { margin-bottom: 5px; }
+
     .section {
 
       background:
-        rgba(11,19,43,0.5);
+        rgba(8,6,16,0.5);
 
       border:
         1px solid
@@ -204,7 +227,7 @@
       padding: 12px;
 
       background:
-        rgba(11,19,43,0.8);
+        rgba(8,6,16,0.8);
 
       color:
         white;
@@ -299,7 +322,7 @@
     .student-result:hover {
 
       background:
-        rgba(251,192,45,0.08);
+        rgba(167,139,250,0.08);
 
     }
 
@@ -465,7 +488,7 @@
       border-radius: 13px;
 
       background:
-        rgba(28,37,65,0.5);
+        rgba(23,18,34,0.5);
 
       margin-bottom: 10px;
 
@@ -552,11 +575,11 @@
   border-radius: 10px;
 
   background:
-    rgba(251,192,45,0.06);
+    rgba(167,139,250,0.06);
 
   border:
     1px solid
-    rgba(251,192,45,0.12);
+    rgba(167,139,250,0.12);
 }
 
 .inbox-recipient strong {
@@ -633,12 +656,6 @@
 
   <div class="container">
 
-    <h1>📨 Inbox Siswa</h1>
-
-    <p class="subtitle">
-      Kirim pesan langsung kepada siswa.
-    </p>
-
     <button
       type="button"
       class="back-button"
@@ -646,6 +663,14 @@
     >
       ← Kembali
     </button>
+
+    <div class="page-header">
+      <img src="./logo-lentera.png" alt="Logo LENTERA" class="logo-lentera">
+      <div>
+        <h1>Inbox Siswa</h1>
+        <p class="subtitle" style="margin-bottom:0;">Kirim pesan langsung kepada siswa.</p>
+      </div>
+    </div>
 
 
     <!-- =========================
@@ -775,7 +800,7 @@
         📋 Pesan Terkirim
       </div>
 
-      <div id="sentMessages">
+      <div id="sentMessages" class="inbox-list">
 
         <div class="loading">
           Memuat pesan...
