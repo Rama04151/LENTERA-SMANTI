@@ -89,25 +89,6 @@
     margin-bottom: 26px;
   }
 
-  .welcome::after {
-    content: "";
-    position: absolute;
-    right: 28px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 92px;
-    height: 92px;
-    background-color: #eadcfb;
-    background-image: url("./logo-lentera.png");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 82% 82%;
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    border-radius: 15px;
-    box-shadow: 0 3px 12px rgba(139, 92, 246, 0.18);
-    pointer-events: none;
-  }
-
   .welcome-label {
     display: inline-block;
     padding: 4px 10px;
@@ -119,9 +100,29 @@
     letter-spacing: 1.5px;
   }
 
+  .welcome-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .welcome-logo {
+    width: 48px;
+    height: 48px;
+    padding: 3px;
+    object-fit: contain;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #f5eaff, #d8b4fe);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+  }
+
   .welcome h2 {
     font-size: 25px;
-    margin-top: 12px;
+    margin-top: 0;
     font-weight: 800;
   }
 
@@ -343,11 +344,13 @@
       border-radius: 15px;
       margin-bottom: 20px;
     }
-    .welcome::after {
-      width: 58px;
-      height: 58px;
-      right: 12px;
-      background-size: 82% 82%;
+    .welcome-heading {
+      gap: 9px;
+    }
+    .welcome-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
     }
     .welcome h2 {
       font-size: 19px;
@@ -415,7 +418,10 @@
 
   <section class="welcome">
     <div class="welcome-label">LENTERA SMANTI • ADMIN PANEL</div>
-    <h2>Selamat datang, <span id="adminUsername">Memuat...</span> 👋</h2>
+    <div class="welcome-heading">
+      <img src="./logo-lentera.png" alt="Logo LENTERA" class="welcome-logo">
+      <h2>Selamat datang, <span id="adminUsername">Memuat...</span> 👋</h2>
+    </div>
     <p>Kelola seluruh sistem informasi siswa SMAN 3 Tebas melalui satu dashboard terintegrasi.</p>
   </section>
 
