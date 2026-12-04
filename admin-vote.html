@@ -11,14 +11,14 @@
 
 <style>
 :root {
-  --bg:#0b132b;
-  --card:rgba(28,37,65,.88);
+  --bg:#080610;
+  --card:#171222;
   --border:rgba(255,255,255,.09);
-  --gold:#fbc02d;
-  --gold2:#f57f17;
+  --gold:#a78bfa;
+  --gold2:#8b5cf6;
   --text:#f8fafc;
   --muted:#94a3b8;
-  --input:rgba(11,19,43,.75);
+  --input:rgba(8,6,16,.82);
   --green:#22c55e;
   --red:#ef4444;
   --blue:#60a5fa;
@@ -36,14 +36,14 @@ body {
   padding:22px 14px;
   background:var(--bg);
   background-image:
-    radial-gradient(circle at 10% 10%,rgba(251,192,45,.08),transparent 40%),
+    radial-gradient(circle at 10% 10%,rgba(167,139,250,.07),transparent 40%),
     radial-gradient(circle at 90% 90%,rgba(28,37,65,.8),transparent 50%);
   color:var(--text);
 }
 
 .container {
   width:100%;
-  max-width:1000px;
+  max-width:1100px;
   margin:auto;
 }
 
@@ -64,13 +64,14 @@ body {
 .logo {
   width:46px;
   height:46px;
-  border-radius:14px;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(135deg,var(--gold),#d48806);
-  color:var(--bg);
-  font-size:22px;
-  font-weight:800;
+  flex:0 0 46px;
+  display:block;
+  object-fit:contain;
+  padding:3px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#f5eaff,#d8b4fe);
+  border:1px solid rgba(245,234,255,.85);
+  box-shadow:0 3px 12px rgba(167,139,250,.18);
 }
 
 .brand h1 {
@@ -193,8 +194,8 @@ select option {
 .add-option {
   width:100%;
   padding:11px;
-  border:1px dashed rgba(251,192,45,.4);
-  background:rgba(251,192,45,.05);
+  border:1px dashed rgba(167,139,250,.4);
+  background:rgba(167,139,250,.05);
   color:var(--gold);
   border-radius:10px;
   margin-top:10px;
@@ -239,8 +240,8 @@ select option {
   border:0;
   padding:14px;
   border-radius:12px;
-  background:linear-gradient(135deg,var(--gold),#d48806);
-  color:#0b132b;
+  background:linear-gradient(135deg,var(--gold),#8b5cf6);
+  color:#080610;
   font-weight:800;
   cursor:pointer;
   font-size:13px;
@@ -422,8 +423,8 @@ select option {
 
 .add-option-inline button {
   padding:0 14px;
-  border:1px solid rgba(251,192,45,.3);
-  background:rgba(251,192,45,.1);
+  border:1px solid rgba(167,139,250,.3);
+  background:rgba(167,139,250,.1);
   color:var(--gold);
   border-radius:10px;
   cursor:pointer;
@@ -515,14 +516,14 @@ select option {
 .modal-overlay {
   position:fixed; inset:0; z-index:1000;
   display:none; align-items:center; justify-content:center;
-  padding:18px; background:rgba(2,6,23,.78);
-  backdrop-filter:blur(7px);
+  padding:18px; background:rgba(8,6,16,.82);
+  /* Hindari blur berat agar lebih ringan di perangkat mobile. */
 }
 .modal-overlay.show { display:flex; }
 .modal-box {
   width:100%; max-width:560px; max-height:90vh; overflow-y:auto;
-  padding:24px; border:1px solid rgba(251,192,45,.22);
-  border-radius:20px; background:#1c2541;
+  padding:24px; border:1px solid rgba(167,139,250,.22);
+  border-radius:20px; background:#171222;
   box-shadow:0 25px 80px rgba(0,0,0,.45);
   animation:modalIn .2s ease-out;
 }
@@ -552,8 +553,8 @@ select option {
   background:rgba(255,255,255,.05);
 }
 .modal-save {
-  color:#0b132b; border:0;
-  background:linear-gradient(135deg,var(--gold),#d48806);
+  color:#080610; border:0;
+  background:linear-gradient(135deg,var(--gold),#8b5cf6);
 }
 .modal-save:disabled { opacity:.55; cursor:not-allowed; }
 body.modal-open { overflow:hidden; }
@@ -596,7 +597,7 @@ body.modal-open { overflow:hidden; }
 
   <header class="header">
     <div class="brand">
-      <div class="logo">L</div>
+      <img src="./logo-lentera.png" alt="Logo LENTERA" class="logo">
       <div>
         <h1>LENTERA SMANTI</h1>
         <p>MANAJEMEN VOTING</p>
