@@ -11,15 +11,15 @@
 
   <style>
     :root {
-      --bg-dark: #0b132b;
-      --card-bg: #1c2541;
-      --accent-gold: #fbc02d;
-      --accent-gold-hover: #f57f17;
-      --gold-glow: rgba(251, 192, 45, 0.25);
-      --text-main: #ffffff;
-      --text-muted: #94a3b8;
-      --border-color: rgba(255, 255, 255, 0.08);
-      --input-bg: rgba(11, 19, 43, 0.7);
+      --bg-dark: #080610;
+      --card-bg: #171222;
+      --accent-gold: #a78bfa;
+      --accent-gold-hover: #8b5cf6;
+      --gold-glow: rgba(167, 139, 250, 0.18);
+      --text-main: #f5f3ff;
+      --text-muted: #b6accb;
+      --border-color: rgba(216, 180, 254, 0.12);
+      --input-bg: rgba(8, 6, 16, 0.72);
       --danger-color: #ef4444;
     }
 
@@ -38,9 +38,7 @@
       justify-content: center;
       align-items: center;
       padding: 20px;
-      background-image: 
-        radial-gradient(circle at 10% 20%, rgba(251, 192, 45, 0.06) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(28, 37, 65, 0.6) 0%, transparent 50%);
+      background-image: none;
     }
 
     .dashboard-container {
@@ -53,8 +51,7 @@
       border: 1px solid var(--border-color);
       border-radius: 24px;
       padding: 32px 28px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
     }
 
     /* Header */
@@ -67,17 +64,26 @@
     }
 
     .logo-small {
+      flex: 0 0 48px;
       width: 48px;
       height: 48px;
-      background: linear-gradient(135deg, var(--accent-gold), #d48806);
-      color: #0b132b;
-      font-weight: 800;
-      font-size: 22px;
+      padding: 2px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 14px;
-      box-shadow: 0 4px 15px var(--gold-glow);
+      overflow: hidden;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f5eaff, #d8b4fe);
+      border: 1px solid rgba(216, 180, 254, 0.65);
+      box-shadow: 0 2px 8px rgba(167, 139, 250, 0.18);
+    }
+
+    .logo-small img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 9px;
     }
 
     .dashboard-header h1 {
@@ -97,8 +103,8 @@
     .welcome {
       margin-top: 20px;
       margin-bottom: 24px;
-      background: linear-gradient(135deg, rgba(251, 192, 45, 0.08), rgba(255, 255, 255, 0.02));
-      border: 1px solid rgba(251, 192, 45, 0.2);
+      background: rgba(167, 139, 250, 0.07);
+      border: 1px solid rgba(167, 139, 250, 0.2);
       padding: 16px 20px;
       border-radius: 16px;
     }
@@ -146,7 +152,35 @@
     }
 
     .form-group input::placeholder {
-      color: #64748b;
+      color: #8f849f;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap input {
+      padding-right: 76px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      padding: 7px 9px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--accent-gold);
+      background: rgba(167, 139, 250, 0.08);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .password-toggle:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
     }
 
     /* Submit Button */
@@ -156,8 +190,8 @@
       padding: 14px;
       border: none;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-gold), #d48806);
-      color: #0b132b;
+      background: linear-gradient(135deg, var(--accent-gold), #8b5cf6);
+      color: #080610;
       font-size: 15px;
       font-weight: 800;
       letter-spacing: 0.5px;
@@ -167,9 +201,9 @@
     }
 
     .logout-button:hover {
-      background: linear-gradient(135deg, #ffd54f, var(--accent-gold));
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(251, 192, 45, 0.4);
+      background: linear-gradient(135deg, #c4b5fd, var(--accent-gold));
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(167, 139, 250, 0.24);
     }
 
     .logout-button:active {
@@ -194,7 +228,9 @@
     <section class="dashboard-card">
 
       <div class="dashboard-header">
-        <div class="logo-small">L</div>
+        <div class="logo-small">
+          <img src="logo-lentera.png" alt="Logo LENTERA">
+        </div>
 
         <div>
           <h1>LENTERA SMANTI</h1>
@@ -224,13 +260,22 @@
         <div class="form-group">
           <label for="password">Password</label>
 
-          <input
-            type="password"
-            id="password"
-            placeholder="Masukkan password"
-            autocomplete="current-password"
-            required
-          >
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              placeholder="Masukkan password"
+              autocomplete="current-password"
+              required
+            >
+            <button
+              type="button"
+              class="password-toggle"
+              id="togglePassword"
+              aria-label="Tampilkan password"
+              aria-pressed="false"
+            >Lihat</button>
+          </div>
         </div>
 
         <button type="submit" class="logout-button">
@@ -244,6 +289,19 @@
     </section>
 
   </main>
+
+  <script>
+    const passwordInput = document.getElementById("password");
+    const togglePasswordButton = document.getElementById("togglePassword");
+
+    togglePasswordButton.addEventListener("click", function () {
+      const isHidden = passwordInput.type === "password";
+      passwordInput.type = isHidden ? "text" : "password";
+      togglePasswordButton.textContent = isHidden ? "Tutup" : "Lihat";
+      togglePasswordButton.setAttribute("aria-label", isHidden ? "Sembunyikan password" : "Tampilkan password");
+      togglePasswordButton.setAttribute("aria-pressed", String(isHidden));
+    });
+  </script>
 
   <script src="./admin-login.js"></script>
 
