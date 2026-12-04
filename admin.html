@@ -11,21 +11,7 @@
 :root{--bg:#080e1c;--sidebar:#0d1728;--surface:#101a2d;--surface2:#16233a;--gold:#f5bd45;--gold2:#ffda83;--text:#f1f5f9;--muted:#8291a9;--border:rgba(255,255,255,.075);--green:#34d399;--red:#fb7185}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif}
 body{min-height:100vh;background:radial-gradient(ellipse at 75% 0%,rgba(245,189,69,.075),transparent 35%),var(--bg);color:var(--text)}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:250px;flex-shrink:0;background:var(--sidebar);border-right:1px solid var(--border);padding:25px 17px;display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:12px;padding:0 8px 25px;border-bottom:1px solid var(--border)}
-.logo{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#ffdc83,#d99522);color:#172033;font-size:23px;font-weight:800;box-shadow:0 5px 20px rgba(245,189,69,.2)}
-.brand h2{font-size:13px;letter-spacing:.4px}.brand p{font-size:9px;color:var(--gold);margin-top:4px;font-weight:800;letter-spacing:1.4px}
-.nav-label{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#63738c;margin:26px 10px 12px}
-nav{display:grid;gap:5px}
-.nav-item{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:10px;color:#a9b6c9;font-size:11px;font-weight:600;text-decoration:none;transition:.2s}
-.nav-item:hover,.nav-item.active{background:rgba(245,189,69,.09);color:var(--gold2)}
-.nav-icon{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.055);font-size:14px;flex-shrink:0}
-.sidebar-bottom{margin-top:auto;padding-top:20px}
-.admin-profile{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:12px;padding:11px}
-.admin-avatar{width:35px;height:35px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#f5bd45,#bd811c);color:#101827;font-weight:800}
-.admin-profile strong{display:block;font-size:11px;max-width:145px;overflow:hidden;text-overflow:ellipsis}.admin-profile small{display:block;color:var(--green);font-size:9px;margin-top:3px}
-.main{flex:1;min-width:0;padding:34px 40px;max-width:1500px;margin:0 auto;width:100%}
+.main{min-height:100vh;min-width:0;padding:34px 40px;max-width:1180px;margin:0 auto;width:100%}
 .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
 .topbar small{color:var(--muted);font-size:10px;letter-spacing:.6px}.topbar h1{font-size:23px;font-weight:800;margin-top:5px}
 .status-pill{padding:9px 13px;border:1px solid rgba(52,211,153,.2);background:rgba(52,211,153,.07);border-radius:30px;color:var(--green);font-size:9px;font-weight:800;letter-spacing:.5px}
@@ -47,32 +33,12 @@ nav{display:grid;gap:5px}
 .logout-button-danger{width:100%;padding:13px 16px;border-radius:12px;background:rgba(251,113,133,.07);color:var(--red);border:1px solid rgba(251,113,133,.2);font-size:11px;font-weight:800;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:23px}
 .logout-button-danger:hover{background:rgba(251,113,133,.16);border-color:var(--red)}
 .footer{border-top:1px solid var(--border);margin-top:30px;padding-top:17px;display:flex;justify-content:space-between;color:#64748b;font-size:9px}
-@media(max-width:1050px){.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main{padding:28px 24px}.sidebar{width:220px}}
-@media(max-width:650px){.layout{display:block}.sidebar{width:100%;padding:14px 15px;border-right:0;border-bottom:1px solid var(--border)}.brand{padding:0 0 12px;border:0}.nav-label,.sidebar-bottom{display:none}nav{display:flex;overflow-x:auto;gap:6px;padding-top:10px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}.nav-item{flex-shrink:0;margin:0;padding:7px 9px;background:rgba(255,255,255,.035);font-size:9px}.nav-icon{width:23px;height:23px;font-size:11px}.main{padding:22px 15px}.topbar{margin-bottom:21px}.topbar h1{font-size:19px}.status-pill{font-size:8px;padding:7px 9px}.welcome{padding:22px 18px}.welcome h2{font-size:20px}.welcome p{max-width:85%}.points-container{gap:9px}.point-card{padding:13px 10px;gap:9px}.point-icon{width:35px;height:35px;font-size:16px}.point-info p{font-size:9px}.point-info strong{font-size:20px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.menu-btn{min-height:80px;padding:12px;font-size:10px}.menu-btn-content{gap:7px}.footer{flex-direction:column;gap:7px}}
+@media(max-width:1050px){.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main{padding:28px 24px}}
+@media(max-width:650px){.main{padding:22px 15px}.topbar{margin-bottom:21px}.topbar h1{font-size:19px}.status-pill{font-size:8px;padding:7px 9px}.welcome{padding:22px 18px}.welcome h2{font-size:20px}.welcome p{max-width:85%}.points-container{gap:9px}.point-card{padding:13px 10px;gap:9px}.point-icon{width:35px;height:35px;font-size:16px}.point-info p{font-size:9px}.point-info strong{font-size:20px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.menu-btn{min-height:80px;padding:12px;font-size:10px}.menu-btn-content{gap:7px}.footer{flex-direction:column;gap:7px}}
 @media(max-width:350px){.menu-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="layout">
-<aside class="sidebar">
-  <div class="brand"><div class="logo">L</div><div><h2>LENTERA SMANTI</h2><p>ADMINISTRATION</p></div></div>
-  <div class="nav-label">NAVIGASI UTAMA</div>
-  <nav>
-    <a href="admin.html" class="nav-item active"><span class="nav-icon">▦</span>Dashboard</a>
-    <a href="admin-siswa.html" class="nav-item"><span class="nav-icon">👨‍🎓</span>Data Siswa</a>
-    <a href="admin-kelas.html" class="nav-item"><span class="nav-icon">🏫</span>Data Kelas</a>
-    <a href="admin-poin.html" class="nav-item"><span class="nav-icon">🏆</span>Poin Siswa</a>
-    <a href="admin-rekap.html" class="nav-item"><span class="nav-icon">📊</span>Rekap Poin</a>
-    <a href="admin-rank.html" class="nav-item"><span class="nav-icon">🥇</span>Ranking Siswa</a>
-    <a href="admin-lulus.html" class="nav-item"><span class="nav-icon">🎓</span>Data Siswa Lulus</a>
-    <a href="admin-kenaikan.html" class="nav-item"><span class="nav-icon">📈</span>Kenaikan Kelas</a>
-    <a href="admin-guru.html" class="nav-item"><span class="nav-icon">👨‍🏫</span>Manajemen Guru</a>
-    <a href="download.html" class="nav-item"><span class="nav-icon">📂</span>Link Download</a>
-    <a href="admin-inbox.html" class="nav-item"><span class="nav-icon">📨</span>Inbox Siswa</a>
-    <a href="admin-vote.html" class="nav-item"><span class="nav-icon">🗳️</span>Manajemen Vote</a>
-  </nav>
-  <div class="sidebar-bottom"><div class="admin-profile"><div class="admin-avatar">A</div><div><strong id="sidebarAdmin">Administrator</strong><small>● Online</small></div></div></div>
-</aside>
 <main class="main">
   <header class="topbar"><div><small>PORTAL ADMINISTRATOR / DASHBOARD</small><h1>Dashboard Overview</h1></div><div class="status-pill">● SYSTEM ONLINE</div></header>
   <section class="welcome"><div class="welcome-label">LENTERA SMANTI • ADMIN PANEL</div><h2>Selamat datang, <span id="adminUsername">Memuat...</span> 👋</h2><p>Kelola seluruh sistem informasi siswa SMAN 3 Tebas melalui satu dashboard terintegrasi.</p></section>
@@ -101,7 +67,6 @@ nav{display:grid;gap:5px}
   <button type="button" id="logoutAdmin" class="logout-button-danger">🚪 Keluar dari Dashboard</button>
   <footer class="footer"><span>© 2026 LENTERA SMANTI</span><span>SMAN 3 TEBAS • ADMINISTRATION SYSTEM</span></footer>
 </main>
-</div>
 <script>
     const session = sessionStorage.getItem("lentera_admin_session");
 
