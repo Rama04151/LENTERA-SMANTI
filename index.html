@@ -203,6 +203,55 @@
       border-top: 1px solid var(--border-color);
       padding-top: 16px;
     }
+  
+    /* Tema hitam dan ungu gelap — override visual saja */
+    :root {
+      --bg-dark: #07060d;
+      --card-bg: #171323;
+      --accent-gold: #a78bfa;
+      --accent-gold-hover: #8b5cf6;
+      --gold-glow: rgba(139, 92, 246, 0.24);
+      --text-main: #f5f3ff;
+      --text-muted: #aaa1bd;
+      --border-color: rgba(196, 181, 253, 0.13);
+      --input-bg: rgba(8, 6, 17, 0.88);
+      --danger-color: #fb7185;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 25%, rgba(109, 40, 217, 0.17) 0%, transparent 58%),
+        radial-gradient(circle at 85% 85%, rgba(76, 29, 149, 0.18) 0%, transparent 48%);
+    }
+
+    .login-card {
+      background: var(--card-bg);
+      border-color: rgba(167, 139, 250, 0.18);
+      backdrop-filter: none;
+    }
+
+    .logo-circle,
+    .login-button {
+      background: linear-gradient(135deg, #a78bfa, #6d28d9);
+      color: #fff;
+      box-shadow: 0 5px 18px rgba(109, 40, 217, 0.3);
+    }
+
+    .login-button:hover {
+      background: linear-gradient(135deg, #c4b5fd, #8b5cf6);
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.35);
+    }
+
+    .input-group input:focus {
+      border-color: #a78bfa;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    }
+
+    .password-wrapper button:hover {
+      color: #c4b5fd;
+    }
+
   </style>
 </head>
 <body>
