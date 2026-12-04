@@ -51,26 +51,13 @@
       margin: 0 auto;
     }
 
-     .dashboard-card {
-      background: linear-gradient(145deg, #e9ddff, #d8b4fe);
-      border: 1px solid rgba(255, 255, 255, 0.7);
+    .dashboard-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
       border-radius: 24px;
       padding: 28px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
-    }
-
-    .dashboard-header h1 {
-      color: #241638;
-    }
-
-    .dashboard-header p {
-      color: #6d28d9;
-    }
-
-    .dashboard-card > .logout-button.secondary {
-      background: #2b2040;
-      color: #ffffff;
-      border-color: rgba(43, 32, 64, 0.2);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
     }
 
     /* Header */
@@ -85,12 +72,13 @@
     .logo-small {
       width: 48px;
       height: 48px;
-      background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+      background-color: #e9ddff;
       color: #080610;
       font-weight: 800;
       font-size: 0;
       background-image: url('./logo-lentera.png');
-      background-size: 100% 100%;
+      background-size: calc(100% - 6px) calc(100% - 6px);
+      background-position: center;
       background-repeat: no-repeat;
       border: 1px solid rgba(245, 234, 255, 0.8);
       box-shadow: 0 3px 12px rgba(167, 139, 250, 0.18);
