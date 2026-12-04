@@ -14,15 +14,15 @@
     }
 
     body {
-      background: #07111f;
+      background: #080610;
       color: #fff;
       min-height: 100vh;
     }
 
     header {
-      background: #0b1d33;
+      background: #171222;
       padding: 18px 20px;
-      border-bottom: 1px solid #c9a227;
+      border-bottom: 1px solid rgba(167,139,250,.25);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -30,20 +30,39 @@
     }
 
     header h1 {
-      color: #d4af37;
+      color: #a78bfa;
       font-size: 21px;
     }
 
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .logo-lentera {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      padding: 3px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: linear-gradient(135deg,#f5eaff,#d8b4fe);
+      border: 1px solid rgba(245,234,255,.85);
+      box-shadow: 0 3px 12px rgba(167,139,250,.18);
+    }
+
     header p {
-      color: #aeb8c5;
+      color: #b6accb;
       font-size: 13px;
       margin-top: 4px;
     }
 
     .back-btn {
-      background: transparent;
-      color: #d4af37;
-      border: 1px solid #d4af37;
+      background: rgba(167,139,250,.10);
+      color: #a78bfa;
+      border: 1px solid #a78bfa;
       padding: 9px 14px;
       border-radius: 8px;
       cursor: pointer;
@@ -51,8 +70,8 @@
     }
 
     .back-btn:hover {
-      background: #d4af37;
-      color: #07111f;
+      background: linear-gradient(135deg,#a78bfa,#8b5cf6);
+      color: #080610;
     }
 
     .container {
@@ -71,21 +90,21 @@
     .search-box {
       flex: 1;
       min-width: 220px;
-      background: #0d2037;
+      background: #0b0815;
       color: #fff;
-      border: 1px solid #29415c;
+      border: 1px solid rgba(167,139,250,.25);
       border-radius: 9px;
       padding: 12px;
       outline: none;
     }
 
     .search-box:focus {
-      border-color: #d4af37;
+      border-color: #a78bfa;
     }
 
     .add-btn {
-      background: #d4af37;
-      color: #07111f;
+      background: linear-gradient(135deg,#a78bfa,#8b5cf6);
+      color: #080610;
       border: none;
       padding: 12px 18px;
       border-radius: 9px;
@@ -94,7 +113,7 @@
     }
 
     .add-btn:hover {
-      background: #f0ce57;
+      background: #8b5cf6;
     }
 
     .status {
@@ -107,15 +126,15 @@
 
     .status.success {
       display: block;
-      background: #123c2b;
-      border: 1px solid #2d8a61;
+      background: rgba(16,185,129,.16);
+      border: 1px solid rgba(16,185,129,.4);
       color: #9df0c7;
     }
 
     .status.error {
       display: block;
-      background: #401c23;
-      border: 1px solid #a94455;
+      background: rgba(239,68,68,.14);
+      border: 1px solid rgba(239,68,68,.4);
       color: #ffb4c0;
     }
 
@@ -125,14 +144,14 @@
     }
 
     .guru-card {
-      background: #0d2037;
-      border: 1px solid #213b57;
+      background: #0b0815;
+      border: 1px solid rgba(167,139,250,.20);
       border-radius: 12px;
       padding: 17px;
     }
 
     .guru-card:hover {
-      border-color: #8f7725;
+      border-color: #a78bfa;
     }
 
     .guru-header {
@@ -150,7 +169,7 @@
 
     .guru-username {
       margin-top: 4px;
-      color: #aeb8c5;
+      color: #b6accb;
       font-size: 14px;
     }
 
@@ -163,7 +182,7 @@
     }
 
     .status-aktif {
-      background: #123c2b;
+      background: rgba(16,185,129,.16);
       color: #8ff0bd;
     }
 
@@ -180,8 +199,8 @@
     }
 
     .action-btn {
-      border: 1px solid #38536e;
-      background: #102943;
+      border: 1px solid rgba(167,139,250,.28);
+      background: #211a30;
       color: #fff;
       padding: 8px 11px;
       border-radius: 7px;
@@ -190,8 +209,8 @@
     }
 
     .action-btn:hover {
-      border-color: #d4af37;
-      color: #d4af37;
+      border-color: #a78bfa;
+      color: #a78bfa;
     }
 
     .action-danger {
@@ -237,8 +256,8 @@
     .modal-box {
       width: 100%;
       max-width: 470px;
-      background: #0b1d33;
-      border: 1px solid #c9a227;
+      background: #171222;
+      border: 1px solid rgba(167,139,250,.35);
       border-radius: 13px;
       padding: 20px;
       max-height: 90vh;
@@ -246,7 +265,7 @@
     }
 
     .modal-box h2 {
-      color: #d4af37;
+      color: #a78bfa;
       margin-bottom: 18px;
       font-size: 20px;
     }
@@ -267,15 +286,15 @@
       width: 100%;
       padding: 11px;
       border-radius: 8px;
-      border: 1px solid #304a64;
-      background: #07182b;
+      border: 1px solid rgba(167,139,250,.28);
+      background: #0b0815;
       color: #fff;
       outline: none;
     }
 
     .form-group input:focus,
     .form-group select:focus {
-      border-color: #d4af37;
+      border-color: #a78bfa;
     }
 
     .modal-actions {
@@ -286,17 +305,17 @@
     }
 
     .cancel-btn {
-      background: #1a3048;
+      background: #211a30;
       color: #fff;
-      border: 1px solid #38536e;
+      border: 1px solid rgba(167,139,250,.28);
       padding: 10px 15px;
       border-radius: 8px;
       cursor: pointer;
     }
 
     .save-btn {
-      background: #d4af37;
-      color: #07111f;
+      background: linear-gradient(135deg,#a78bfa,#8b5cf6);
+      color: #080610;
       border: none;
       padding: 10px 17px;
       border-radius: 8px;
@@ -307,6 +326,16 @@
     @media (max-width: 600px) {
       header {
         align-items: flex-start;
+      }
+
+      .header-brand {
+        gap: 10px;
+      }
+
+      .logo-lentera {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
       }
 
       header h1 {
@@ -336,9 +365,12 @@
 <body>
 
 <header>
-  <div>
-    <h1>Manajemen Akun Guru</h1>
-    <p>LENTERA SMANTI — Panel Administrator</p>
+  <div class="header-brand">
+    <img src="./logo-lentera.png" alt="Logo LENTERA" class="logo-lentera">
+    <div>
+      <h1>Manajemen Akun Guru</h1>
+      <p>LENTERA SMANTI — Panel Administrator</p>
+    </div>
   </div>
 
   <button class="back-btn" onclick="window.location.href='admin.html'">
