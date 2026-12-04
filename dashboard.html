@@ -1218,6 +1218,167 @@
   color: #d49a00;
 }
 
+  
+/* =====================================================
+   TEMA HITAM & UNGU GELAP LENTERA — VISUAL ONLY
+   Seluruh fungsi dashboard dipertahankan.
+===================================================== */
+:root {
+  --bg-dark: #080610;
+  --card-bg: #171222;
+  --accent-gold: #a78bfa;
+  --accent-gold-hover: #8b5cf6;
+  --gold-glow: rgba(139, 92, 246, .22);
+  --text-main: #f5f3ff;
+  --text-muted: #b6accb;
+  --border-color: rgba(196, 181, 253, .14);
+  --danger-color: #fb7185;
+  --success-color: #34d399;
+}
+body {
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(circle at 12% 15%, rgba(109,40,217,.16), transparent 42%),
+    radial-gradient(circle at 90% 85%, rgba(76,29,149,.16), transparent 42%);
+}
+.dashboard-card {
+  background: #171222;
+  border-color: rgba(167,139,250,.2);
+  box-shadow: 0 18px 38px rgba(0,0,0,.38);
+  backdrop-filter: none;
+}
+.logo-small {
+  width: 54px;
+  height: 54px;
+  padding: 4px;
+  object-fit: contain;
+  flex: 0 0 54px;
+  border-radius: 13px;
+  background: linear-gradient(145deg,#f5eaff,#d8b4fe);
+  border: 1px solid rgba(233,213,255,.95);
+  box-shadow: 0 4px 14px rgba(167,139,250,.3);
+}
+.dashboard-header p,
+.welcome h2,
+.section-title h3,
+.net-point-card .value,
+.rank-card .rank-number,
+.rank-points strong,
+.point-card.penghargaan strong,
+.inbox-toast-content strong { color: #bda4ff; }
+.welcome {
+  background: linear-gradient(135deg,rgba(139,92,246,.14),rgba(255,255,255,.015));
+  border-color: rgba(167,139,250,.24);
+}
+.info-item,.point-card,.net-point-card,.chart-section,.ranking-section,
+.history-section,.rank-card {
+  background: rgba(10,7,19,.58);
+  border-color: var(--border-color);
+}
+.point-card span { background: rgba(167,139,250,.12); }
+.chart-bar {
+  background: linear-gradient(180deg,#c4b5fd,#6d28d9);
+  box-shadow: 0 4px 15px rgba(139,92,246,.22);
+}
+.chart-bars { border-bottom-color: rgba(196,181,253,.15); }
+.history-list::-webkit-scrollbar-thumb { background: rgba(167,139,250,.42); }
+.history-item { background: #1d172b; }
+.history-item:hover { border-color: rgba(167,139,250,.42); }
+.history-description { color: #d6cde6; }
+.logout-button,.vote-badge {
+  background: linear-gradient(135deg,#a78bfa,#6d28d9);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(109,40,217,.25);
+}
+.logout-button:hover {
+  background: linear-gradient(135deg,#c4b5fd,#8b5cf6);
+  box-shadow: 0 6px 18px rgba(139,92,246,.3);
+}
+.change-password-button,.inbox-button {
+  background: #211a30;
+  border-color: rgba(167,139,250,.2);
+  color: #f5f3ff;
+}
+.change-password-button:hover,.inbox-button:hover {
+  background: #2b2140;
+  border-color: rgba(167,139,250,.42);
+}
+.vote-button {
+  background: linear-gradient(135deg,#30234a,#1d172b);
+  border-color: rgba(167,139,250,.3);
+}
+.vote-button:hover { border-color: #a78bfa; }
+.vote-badge { color: #fff; }
+#inboxToast {
+  background: rgba(23,18,34,.98);
+  border-color: rgba(167,139,250,.35);
+}
+.inbox-toast-icon { background: rgba(167,139,250,.14); }
+.inbox-toast-content span { color: #c4b9d8; }
+
+/* Modal Inbox, voting, dan ubah password mengikuti tema dashboard */
+.password-change-overlay,.inbox-overlay,.vote-overlay {
+  background: rgba(4,3,9,.78);
+  backdrop-filter: none;
+}
+.password-change-modal,.inbox-modal,.vote-modal {
+  background: #171222;
+  color: #f5f3ff;
+  border: 1px solid rgba(167,139,250,.22);
+  box-shadow: 0 22px 55px rgba(0,0,0,.48);
+}
+.inbox-header,.inbox-message-meta { border-color: rgba(196,181,253,.14); }
+.inbox-header h2,.inbox-message-title,.vote-event h3 { color: #f5f3ff; }
+.inbox-header p,.inbox-message-meta,.vote-header p { color: #b6accb; }
+.inbox-close,.vote-close { background: #2b2140; color: #e9ddff; }
+.inbox-message,.vote-event {
+  background: #211a30;
+  border-color: rgba(196,181,253,.16);
+}
+.inbox-message-text,.vote-description { color: #d6cde6; }
+.inbox-empty,.inbox-loading { color: #b6accb; }
+.inbox-empty strong { color: #eee7ff; }
+.password-change-modal h2 { color: #f5f3ff; }
+.password-change-subtitle,.password-change-group label { color: #c4b9d8; }
+.password-change-group input {
+  background: #0d0916;
+  color: #f5f3ff;
+  border-color: rgba(196,181,253,.2);
+}
+.password-change-group input:focus { border-color: #a78bfa; background: #100b1b; }
+.password-change-cancel { background: #302641; color: #eee7ff; }
+.password-change-submit,.vote-submit {
+  background: linear-gradient(135deg,#a78bfa,#6d28d9);
+  color: white;
+}
+.password-change-submit:hover { background: linear-gradient(135deg,#c4b5fd,#8b5cf6); }
+.vote-option {
+  background: #211a30;
+  border-color: rgba(196,181,253,.2);
+  color: #f5f3ff;
+}
+.vote-option:has(input:checked) {
+  border-color: #a78bfa;
+  background: rgba(139,92,246,.18);
+}
+.vote-option input { accent-color: #a78bfa; }
+.vote-title-card {
+  background: #211a30;
+  border-color: rgba(196,181,253,.18);
+  color: #f5f3ff;
+}
+.vote-title-card h3 { color: #f5f3ff; }
+.vote-title-card p,.vote-title-arrow { color: #bda4ff; }
+.vote-back-btn {
+  background: #302641;
+  color: #eee7ff;
+}
+.vote-result-track { background: #302641; }
+.vote-result-fill { background: linear-gradient(90deg,#a78bfa,#6d28d9); }
+@media (max-width: 600px) {
+  .dashboard-card { backdrop-filter: none; }
+}
+
   </style>
 </head>
 
@@ -1228,7 +1389,7 @@
     <section class="dashboard-card">
 
       <div class="dashboard-header">
-  <div class="logo-small">L</div>
+  <img class="logo-small" src="logo-lentera.png" alt="Logo LENTERA SMANTI">
 
   <div>
     <h1>LENTERA SMANTI</h1>
