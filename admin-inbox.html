@@ -119,29 +119,23 @@
     }
 
     .back-button {
-
-      width: 100%;
-
-      padding: 12px;
-
-      border:
-        1px solid
-        var(--border-color);
-
-      border-radius: 12px;
-
-      background:
-        rgba(255,255,255,0.08);
-
-      color:
-        white;
-
+      flex: 0 0 auto;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      color: white;
+      font-size: 12px;
       font-weight: 700;
-
       cursor: pointer;
+      white-space: nowrap;
+    }
 
-      margin-bottom: 20px;
-
+    @media (max-width: 480px) {
+      .page-header { gap: 9px; }
+      .back-button { padding: 9px 10px; font-size: 11px; }
+      .logo-lentera { width: 40px; height: 40px; flex-basis: 40px; }
+      .page-header h1 { font-size: 19px; }
     }
 
     .page-header {
@@ -656,15 +650,8 @@
 
   <div class="container">
 
-    <button
-      type="button"
-      class="back-button"
-      onclick="window.location.href='admin.html'"
-    >
-      ← Kembali
-    </button>
-
     <div class="page-header">
+      <button type="button" class="back-button" onclick="window.location.href='admin.html'">← Kembali</button>
       <img src="./logo-lentera.png" alt="Logo LENTERA" class="logo-lentera">
       <div>
         <h1>Inbox Siswa</h1>
