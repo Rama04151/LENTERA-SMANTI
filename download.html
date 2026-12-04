@@ -21,15 +21,15 @@
   <style>
 
     :root {
-      --bg: #0b132b;
-      --card: #1c2541;
-      --card-hover: #243052;
+      --bg: #080610;
+      --card: #171222;
+      --card-hover: #211a30;
 
-      --gold: #fbc02d;
-      --gold-dark: #d48806;
+      --gold: #a78bfa;
+      --gold-dark: #8b5cf6;
 
       --text: #ffffff;
-      --muted: #94a3b8;
+      --muted: #b6accb;
 
       --border: rgba(255,255,255,.08);
 
@@ -69,7 +69,7 @@
       background:
         radial-gradient(
           circle at 10% 10%,
-          rgba(251,192,45,.08),
+          rgba(167,139,250,.08),
           transparent 35%
         ),
         radial-gradient(
@@ -113,32 +113,16 @@
     .logo {
       width: 62px;
       height: 62px;
-
       margin: 0 auto 16px;
-
       display: flex;
-
       align-items: center;
       justify-content: center;
-
-      border-radius: 18px;
-
-      background:
-        linear-gradient(
-          135deg,
-          var(--gold),
-          var(--gold-dark)
-        );
-
-      color: var(--bg);
-
-      font-size: 27px;
-
-      font-weight: 800;
-
-      box-shadow:
-        0 10px 30px
-        rgba(251,192,45,.2);
+      padding: 4px;
+      object-fit: contain;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f5eaff, #d8b4fe);
+      border: 1px solid rgba(245,234,255,.85);
+      box-shadow: 0 3px 12px rgba(167,139,250,.18);
     }
 
 
@@ -255,7 +239,7 @@
         var(--card-hover);
 
       border-color:
-        rgba(251,192,45,.2);
+        rgba(167,139,250,.2);
     }
 
 
@@ -284,13 +268,13 @@
 
     .admin-icon {
       background:
-        rgba(251,192,45,.12);
+        rgba(167,139,250,.12);
 
       color: var(--gold);
 
       border:
         1px solid
-        rgba(251,192,45,.2);
+        rgba(167,139,250,.2);
     }
 
 
@@ -595,10 +579,7 @@
       .logo {
         width: 56px;
         height: 56px;
-
-        border-radius: 16px;
-
-        font-size: 24px;
+        border-radius: 14px;
       }
 
 
@@ -730,9 +711,11 @@
 
     <header class="header">
 
-      <div class="logo">
-        L
-      </div>
+      <img
+        class="logo"
+        src="./logo-lentera.png"
+        alt="Logo LENTERA"
+      >
 
 
       <h1>
