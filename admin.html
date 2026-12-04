@@ -8,47 +8,541 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080e1c;--sidebar:#0d1728;--surface:#101a2d;--surface2:#16233a;--gold:#f5bd45;--gold2:#ffda83;--text:#f1f5f9;--muted:#8291a9;--border:rgba(255,255,255,.075);--green:#34d399;--red:#fb7185}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif}
-body{min-height:100vh;background:radial-gradient(ellipse at 75% 0%,rgba(245,189,69,.075),transparent 35%),var(--bg);color:var(--text)}
-.main{min-height:100vh;min-width:0;padding:34px 40px;max-width:1180px;margin:0 auto;width:100%}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
-.topbar small{color:var(--muted);font-size:10px;letter-spacing:.6px}.topbar h1{font-size:23px;font-weight:800;margin-top:5px}
-.status-pill{padding:9px 13px;border:1px solid rgba(52,211,153,.2);background:rgba(52,211,153,.07);border-radius:30px;color:var(--green);font-size:9px;font-weight:800;letter-spacing:.5px}
-.welcome{position:relative;overflow:hidden;padding:29px;border-radius:18px;background:radial-gradient(circle at 90% 10%,rgba(255,218,131,.18),transparent 35%),linear-gradient(120deg,#1c2c46,#111e32);border:1px solid rgba(245,189,69,.18);margin-bottom:27px}
-.welcome:after{content:"L";position:absolute;right:40px;top:-48px;font-size:190px;font-weight:800;color:rgba(245,189,69,.045);pointer-events:none}
-.welcome-label{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:2px}
-.welcome h2{font-size:24px;margin-top:10px;font-weight:800}.welcome p{font-size:11px;line-height:1.7;color:#aab8cc;margin-top:8px;max-width:600px}
-.section-heading{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}.section-heading h3,.section-title h3{font-size:14px;font-weight:800}.section-heading p{color:var(--muted);font-size:9px;letter-spacing:1px}
-.points-container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.point-card{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:19px;transition:.22s}
-.point-card:hover{border-color:rgba(245,189,69,.35);transform:translateY(-2px)}
-.point-icon{width:45px;height:45px;border-radius:13px;display:grid;place-items:center;background:rgba(245,189,69,.1);font-size:20px;flex-shrink:0}
-.point-info p{color:var(--muted);font-size:10px;font-weight:600}.point-info strong{display:block;color:var(--gold);font-size:24px;margin-top:4px;font-weight:800}
-.history-section{margin-top:31px}.section-title{margin-bottom:16px}.section-title p{color:var(--muted);font-size:10px;margin-top:5px}
-.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.menu-btn{width:100%;min-height:92px;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;transition:.22s}
-.menu-btn-content{display:flex;align-items:center;gap:10px}.menu-btn:hover{background:var(--surface2);border-color:rgba(245,189,69,.45);transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.16)}
-.arrow{color:var(--muted);font-size:15px;transition:.2s}.menu-btn:hover .arrow{color:var(--gold);transform:translateX(3px)}
-.logout-button-danger{width:100%;padding:13px 16px;border-radius:12px;background:rgba(251,113,133,.07);color:var(--red);border:1px solid rgba(251,113,133,.2);font-size:11px;font-weight:800;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:23px}
-.logout-button-danger:hover{background:rgba(251,113,133,.16);border-color:var(--red)}
-.footer{border-top:1px solid var(--border);margin-top:30px;padding-top:17px;display:flex;justify-content:space-between;color:#64748b;font-size:9px}
-@media(max-width:1050px){.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main{padding:28px 24px}}
-@media(max-width:650px){.main{padding:22px 15px}.topbar{margin-bottom:21px}.topbar h1{font-size:19px}.status-pill{font-size:8px;padding:7px 9px}.welcome{padding:22px 18px}.welcome h2{font-size:20px}.welcome p{max-width:85%}.points-container{gap:9px}.point-card{padding:13px 10px;gap:9px}.point-icon{width:35px;height:35px;font-size:16px}.point-info p{font-size:9px}.point-info strong{font-size:20px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.menu-btn{min-height:80px;padding:12px;font-size:10px}.menu-btn-content{gap:7px}.footer{flex-direction:column;gap:7px}}
-@media(max-width:350px){.menu-grid{grid-template-columns:1fr}}
+  :root {
+    --bg: #070c18;
+    --surface: rgba(17, 27, 46, 0.72);
+    --surface-hover: rgba(25, 39, 66, 0.92);
+    --gold: #f5bd45;
+    --gold-light: #ffe08a;
+    --gold-glow: rgba(245, 189, 69, 0.22);
+    --text: #f8fafc;
+    --muted: #8b9bb4;
+    --border: rgba(255, 255, 255, 0.08);
+    --green: #34d399;
+    --red: #fb7185;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 80% -10%, rgba(245, 189, 69, 0.14), transparent 42%),
+      radial-gradient(circle at 10% 35%, rgba(56, 189, 248, 0.07), transparent 40%),
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  .main {
+    min-height: 100vh;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 36px 40px;
+    width: 100%;
+    animation: fadeUp 0.5s ease-out;
+  }
+
+  /* TOPBAR */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar small {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+
+  .topbar h1 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-top: 4px;
+    letter-spacing: -0.4px;
+    background: linear-gradient(135deg, #ffffff 30%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    background: rgba(52, 211, 153, 0.09);
+    backdrop-filter: blur(8px);
+    border-radius: 999px;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    box-shadow: 0 0 20px rgba(52, 211, 153, 0.12);
+  }
+
+  /* WELCOME BANNER */
+  .welcome {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 36px;
+    border-radius: 22px;
+    background:
+      radial-gradient(circle at 92% 15%, rgba(255, 224, 138, 0.22), transparent 42%),
+      linear-gradient(135deg, rgba(28, 45, 74, 0.9), rgba(14, 24, 42, 0.95));
+    border: 1px solid rgba(245, 189, 69, 0.26);
+    box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    margin-bottom: 32px;
+  }
+
+  .welcome::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold), transparent);
+  }
+
+  .welcome::after {
+    content: "L";
+    position: absolute;
+    right: 36px;
+    top: -42px;
+    font-size: 210px;
+    font-weight: 800;
+    background: linear-gradient(180deg, rgba(245, 189, 69, 0.12), transparent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .welcome-label {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 6px;
+    background: rgba(245, 189, 69, 0.14);
+    border: 1px solid rgba(245, 189, 69, 0.25);
+    color: var(--gold-light);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+  }
+
+  .welcome h2 {
+    font-size: 28px;
+    margin-top: 14px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .welcome h2 span {
+    background: linear-gradient(90deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .welcome p {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #b4c2d8;
+    margin-top: 8px;
+    max-width: 580px;
+  }
+
+  /* SECTION HEADINGS */
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0 16px;
+  }
+
+  .section-heading h3,
+  .section-title h3 {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .section-heading h3::before,
+  .section-title h3::before {
+    content: "";
+    width: 4px;
+    height: 16px;
+    border-radius: 4px;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  .section-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+  }
+
+  /* STATISTIC CARDS */
+  .points-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .point-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px 24px;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.35);
+  }
+
+  .point-card:hover {
+    border-color: rgba(245, 189, 69, 0.42);
+    transform: translateY(-3px);
+    background: var(--surface-hover);
+    box-shadow: 0 16px 32px -12px rgba(245, 189, 69, 0.14);
+  }
+
+  .point-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, rgba(245, 189, 69, 0.2), rgba(245, 189, 69, 0.05));
+    border: 1px solid rgba(245, 189, 69, 0.25);
+    font-size: 24px;
+    flex-shrink: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .point-info p {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .point-info strong {
+    display: block;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 30px;
+    margin-top: 3px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  /* MENU GRID */
+  .history-section {
+    margin-top: 34px;
+  }
+
+  .section-title {
+    margin-bottom: 18px;
+  }
+
+  .section-title p {
+    color: var(--muted);
+    font-size: 12.5px;
+    margin-top: 5px;
+    padding-left: 13px;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .menu-btn {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    min-height: 86px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .menu-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(245, 189, 69, 0.08), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+  }
+
+  .menu-btn:hover::after {
+    transform: translateX(100%);
+  }
+
+  .menu-btn-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    line-height: 1.35;
+  }
+
+  .menu-btn:hover {
+    background: var(--surface-hover);
+    border-color: rgba(245, 189, 69, 0.48);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(245, 189, 69, 0.15);
+  }
+
+  .menu-btn:active {
+    transform: translateY(-1px);
+  }
+
+  .arrow {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.04);
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 14px;
+    flex-shrink: 0;
+    transition: all 0.25s ease;
+  }
+
+  .menu-btn:hover .arrow {
+    background: rgba(245, 189, 69, 0.18);
+    color: var(--gold-light);
+    transform: translateX(3px);
+  }
+
+  /* LOGOUT BUTTON */
+  .logout-button-danger {
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 14px;
+    background: rgba(251, 113, 133, 0.08);
+    color: var(--red);
+    border: 1px solid rgba(251, 113, 133, 0.24);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 28px;
+  }
+
+  .logout-button-danger:hover {
+    background: rgba(251, 113, 133, 0.16);
+    border-color: var(--red);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -8px rgba(251, 113, 133, 0.28);
+  }
+
+  /* FOOTER */
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 34px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1050px) {
+    .menu-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .main {
+      padding: 28px 24px;
+    }
+  }
+
+  @media (max-width: 650px) {
+    .main {
+      padding: 22px 16px;
+    }
+    .topbar {
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+    }
+    .topbar small {
+      font-size: 9.5px;
+    }
+    .topbar h1 {
+      font-size: 20px;
+    }
+    .status-pill {
+      font-size: 9.5px;
+      padding: 7px 11px;
+    }
+    .welcome {
+      padding: 24px 20px;
+      border-radius: 18px;
+    }
+    .welcome h2 {
+      font-size: 21px;
+    }
+    .welcome p {
+      font-size: 12px;
+      max-width: 92%;
+    }
+    .points-container {
+      gap: 10px;
+    }
+    .point-card {
+      padding: 15px 14px;
+      gap: 12px;
+      border-radius: 15px;
+    }
+    .point-icon {
+      width: 42px;
+      height: 42px;
+      font-size: 19px;
+      border-radius: 12px;
+    }
+    .point-info p {
+      font-size: 10.5px;
+    }
+    .point-info strong {
+      font-size: 22px;
+    }
+    .menu-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .menu-btn {
+      min-height: 78px;
+      padding: 14px 13px;
+      font-size: 12px;
+      border-radius: 14px;
+    }
+    .menu-btn-content {
+      gap: 8px;
+    }
+    .arrow {
+      width: 24px;
+      height: 24px;
+      font-size: 12px;
+    }
+    .footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 10px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .menu-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 </head>
 <body>
 <main class="main">
-  <header class="topbar"><div><small>PORTAL ADMINISTRATOR / DASHBOARD</small><h1>Dashboard Overview</h1></div><div class="status-pill">● SYSTEM ONLINE</div></header>
-  <section class="welcome"><div class="welcome-label">LENTERA SMANTI • ADMIN PANEL</div><h2>Selamat datang, <span id="adminUsername">Memuat...</span> 👋</h2><p>Kelola seluruh sistem informasi siswa SMAN 3 Tebas melalui satu dashboard terintegrasi.</p></section>
-  <div class="section-heading"><h3>Ringkasan Sistem</h3><p>STATISTIK SEKOLAH</p></div>
-  <div class="points-container">
-    <div class="point-card"><div class="point-icon">👨‍🎓</div><div class="point-info"><p>Total Siswa Aktif</p><strong id="totalSiswa">0</strong></div></div>
-    <div class="point-card"><div class="point-icon">🏫</div><div class="point-info"><p>Total Kelas</p><strong id="totalKelas">6</strong></div></div>
+  <header class="topbar">
+    <div>
+      <small>PORTAL ADMINISTRATOR / DASHBOARD</small>
+      <h1>Dashboard Overview</h1>
+    </div>
+    <div class="status-pill">● SYSTEM ONLINE</div>
+  </header>
+
+  <section class="welcome">
+    <div class="welcome-label">LENTERA SMANTI • ADMIN PANEL</div>
+    <h2>Selamat datang, <span id="adminUsername">Memuat...</span> 👋</h2>
+    <p>Kelola seluruh sistem informasi siswa SMAN 3 Tebas melalui satu dashboard terintegrasi.</p>
+  </section>
+
+  <div class="section-heading">
+    <h3>Ringkasan Sistem</h3>
+    <p>STATISTIK SEKOLAH</p>
   </div>
+
+  <div class="points-container">
+    <div class="point-card">
+      <div class="point-icon">👨‍🎓</div>
+      <div class="point-info">
+        <p>Total Siswa Aktif</p>
+        <strong id="totalSiswa">0</strong>
+      </div>
+    </div>
+    <div class="point-card">
+      <div class="point-icon">🏫</div>
+      <div class="point-info">
+        <p>Total Kelas</p>
+        <strong id="totalKelas">6</strong>
+      </div>
+    </div>
+  </div>
+
   <section class="history-section">
-    <div class="section-title"><h3>Manajemen Sekolah</h3><p>Pilih fitur yang ingin kamu kelola.</p></div>
+    <div class="section-title">
+      <h3>Manajemen Sekolah</h3>
+      <p>Pilih fitur yang ingin kamu kelola.</p>
+    </div>
     <div class="menu-grid">
       <button type="button" class="menu-btn" onclick="window.location.href='admin-siswa.html'"><span class="menu-btn-content">👨‍🎓 Data Siswa</span><span class="arrow">→</span></button>
       <button type="button" class="menu-btn" onclick="window.location.href='admin-kelas.html'"><span class="menu-btn-content">🏫 Data Kelas</span><span class="arrow">→</span></button>
@@ -64,9 +558,15 @@ body{min-height:100vh;background:radial-gradient(ellipse at 75% 0%,rgba(245,189,
       <button type="button" class="menu-btn" onclick="window.location.href='admin-vote.html'"><span class="menu-btn-content">🗳️ Manajemen Vote</span><span class="arrow">→</span></button>
     </div>
   </section>
+
   <button type="button" id="logoutAdmin" class="logout-button-danger">🚪 Keluar dari Dashboard</button>
-  <footer class="footer"><span>© 2026 LENTERA SMANTI</span><span>SMAN 3 TEBAS • ADMINISTRATION SYSTEM</span></footer>
+
+  <footer class="footer">
+    <span>© 2026 LENTERA SMANTI</span>
+    <span>SMAN 3 TEBAS • ADMINISTRATION SYSTEM</span>
+  </footer>
 </main>
+
 <script>
     const session = sessionStorage.getItem("lentera_admin_session");
 
