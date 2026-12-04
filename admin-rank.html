@@ -1560,12 +1560,6 @@ function printTop10(){
     return;
   }
 
-  const printWindow = window.open('', '_blank');
-  if(!printWindow){
-    alert('Izinkan pop-up browser untuk mencetak PDF.');
-    return;
-  }
-
   const tableRows = top.map(function(student,index){
     return '<tr>' +
       '<td>'+(index+1)+'</td>' +
@@ -1607,13 +1601,35 @@ function printTop10(){
     '</body></html>'
   ].join('');
 
-  printWindow.document.open();
-  printWindow.document.write(html);
-  printWindow.document.close();
-  printWindow.onload = function(){
-    printWindow.focus();
-    printWindow.print();
+  // Cetak melalui iframe tersembunyi agar tidak membuka tab about:blank.
+  const frame = document.createElement('iframe');
+  frame.setAttribute('title','Dokumen cetak ranking');
+  frame.style.position = 'fixed';
+  frame.style.right = '0';
+  frame.style.bottom = '0';
+  frame.style.width = '0';
+  frame.style.height = '0';
+  frame.style.border = '0';
+  frame.style.visibility = 'hidden';
+
+  frame.onload = function(){
+    const printDocument = frame.contentDocument || frame.contentWindow.document;
+    printDocument.open();
+    printDocument.write(html);
+    printDocument.close();
+
+    frame.contentWindow.onafterprint = function(){
+      frame.remove();
+    };
+
+    setTimeout(function(){
+      frame.contentWindow.focus();
+      frame.contentWindow.print();
+    }, 300);
   };
+
+  document.body.appendChild(frame);
+  frame.src = 'about:blank';
 }
 
 /* =========================================
