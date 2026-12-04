@@ -894,6 +894,173 @@
       .guru-menu .menu-icon { width: 39px; height: 39px; }
     }
 
+  
+/* =====================================================
+   TEMA HITAM & UNGU GELAP LENTERA — VISUAL ONLY
+   Struktur dan fungsi JavaScript dashboard tidak diubah.
+===================================================== */
+:root {
+  --bg-dark: #080610;
+  --card-bg: #171222;
+  --accent-gold: #a78bfa;
+  --accent-gold-hover: #8b5cf6;
+  --gold-glow: rgba(139,92,246,.22);
+  --text-main: #f5f3ff;
+  --text-muted: #b6accb;
+  --border-color: rgba(196,181,253,.15);
+  --input-bg: #0d0916;
+  --danger-color: #fb7185;
+  --success-color: #34d399;
+}
+body {
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(circle at 10% 12%,rgba(109,40,217,.17),transparent 36%),
+    radial-gradient(circle at 92% 88%,rgba(76,29,149,.17),transparent 40%);
+  color: var(--text-main);
+}
+.dashboard-header,
+.guru-header,
+.guru-menu .menu-card,
+.guru-menu button,
+.modal-box,
+.modal-content,
+.profile-card,
+.student,
+.selected,
+.bulk-student-list,
+.bulk-progress,
+.bulk-student-option {
+  background-color: #171222;
+  border-color: rgba(167,139,250,.19);
+}
+.dashboard-header {
+  background: linear-gradient(135deg,#211832 0%,#151020 100%);
+  border-color: rgba(167,139,250,.25);
+  box-shadow: 0 16px 38px rgba(0,0,0,.36);
+}
+.eyebrow,.guru-header h1,.guru-header p,
+.guru-profile span,.menu-title,.guru-menu .menu-title,
+.modal-header h2,.form-group label,.password-form label,
+.selected-name,.bulk-selection-bar button {
+  color: #bda4ff;
+}
+.header-top h1,.section-heading h2,.guru-profile strong,
+.profile-info strong,.student-name,.modal-box h2 {
+  color: #f5f3ff;
+}
+.header-top p,.guru-header p,.guru-profile span,
+.profile-info small,.profile-info span,.menu-desc,
+.guru-menu .menu-desc,.section-heading span,.student-info,
+.help-text,.loading {
+  color: #b6accb;
+}
+.lentera-header-logo {
+  width: 68px;
+  height: 68px;
+  padding: 2px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: linear-gradient(145deg,#f5eaff,#d8b4fe);
+  border: 1px solid rgba(233,213,255,.95);
+  box-shadow: 0 3px 12px rgba(167,139,250,.28);
+}
+.profile-avatar {
+  background: #2a2040;
+  border: 1px solid rgba(167,139,250,.2);
+}
+.guru-menu .menu-card:hover:not(.disabled),
+.guru-menu button:hover:not(.disabled),
+.student.clickable:hover {
+  border-color: rgba(167,139,250,.65);
+  background: #241a35;
+  box-shadow: 0 8px 22px rgba(0,0,0,.3);
+}
+.guru-menu .menu-card.featured {
+  border-color: rgba(167,139,250,.4);
+  background: linear-gradient(135deg,rgba(139,92,246,.17),#171222 72%);
+}
+.menu-icon.blue,.menu-icon.gold,.menu-icon.purple {
+  background: rgba(139,92,246,.17);
+}
+.menu-icon.green { background: rgba(16,185,129,.15); }
+.menu-icon.red { background: rgba(239,68,68,.15); }
+input,select,textarea {
+  background: #0d0916;
+  color: #f5f3ff;
+  border-color: rgba(196,181,253,.18);
+}
+input:focus,select:focus,textarea:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(139,92,246,.18);
+}
+select option { background: #171222; color: #f5f3ff; }
+.submit,.password-submit {
+  background: linear-gradient(135deg,#a78bfa,#6d28d9);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(109,40,217,.25);
+}
+.submit:hover,.password-submit:hover {
+  background: linear-gradient(135deg,#c4b5fd,#8b5cf6);
+}
+.submit.red,.danger-button,.logout {
+  background: rgba(239,68,68,.16);
+  color: #fb7185;
+  border-color: rgba(251,113,133,.3);
+}
+.close {
+  background: #2b2140;
+  color: #eee7ff;
+}
+.close:hover { background: rgba(239,68,68,.3); }
+.badge {
+  background: rgba(52,211,153,.13);
+  border-color: rgba(52,211,153,.28);
+  color: #6ee7b7;
+}
+.badge.red {
+  background: rgba(251,113,133,.13);
+  border-color: rgba(251,113,133,.28);
+  color: #fda4af;
+}
+.badge.gray,.disabled {
+  background: rgba(255,255,255,.05) !important;
+  color: #b6accb !important;
+}
+.selected {
+  background: rgba(139,92,246,.13);
+  border-color: #a78bfa;
+}
+.message.success,.password-message.success {
+  background: rgba(52,211,153,.12);
+  color: #6ee7b7;
+  border-color: rgba(52,211,153,.25);
+}
+.message.error,.password-message.error {
+  background: rgba(251,113,133,.12);
+  color: #fda4af;
+  border-color: rgba(251,113,133,.25);
+}
+.modal {
+  background: rgba(4,3,9,.8);
+  backdrop-filter: none;
+}
+.modal-box {
+  background: #171222;
+  color: #f5f3ff;
+  border-color: rgba(167,139,250,.22);
+  box-shadow: 0 20px 48px rgba(0,0,0,.5);
+}
+.bulk-progress-track,.bulk-spinner {
+  border-color: rgba(196,181,253,.18);
+}
+.bulk-progress-fill { background: #a78bfa; }
+.danger-button:hover { background: rgba(239,68,68,.28); }
+@media (max-width:650px) {
+  .lentera-header-logo { width: 62px; height: 62px; }
+  .modal { backdrop-filter: none; }
+}
+
   </style>
 </head>
 
@@ -909,7 +1076,7 @@
           <h1>Panel Guru</h1>
           <p>Selamat datang kembali!</p>
         </div>
-        <div class="header-icon" aria-hidden="true">🎓</div>
+        <img class="header-icon lentera-header-logo" src="logo-lentera.png" alt="Logo LENTERA SMANTI">
       </div>
 
       <div class="profile-card">
