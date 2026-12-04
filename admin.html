@@ -1,418 +1,108 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Panel - LENTERA SMANTI</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg-dark: #0b132b;
-      --card-bg: rgba(28, 37, 65, 0.85);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --accent-gold: #fbc02d;
-      --accent-gold-hover: #f57f17;
-      --gold-glow: rgba(251, 192, 45, 0.2);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --input-bg: rgba(11, 19, 43, 0.6);
-      --btn-bg: rgba(255, 255, 255, 0.04);
-      --btn-bg-hover: rgba(251, 192, 45, 0.12);
-      --btn-border: rgba(255, 255, 255, 0.1);
-      --danger-color: #ef4444;
-      --danger-bg: rgba(239, 68, 68, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 24px 16px;
-      background-image: 
-        radial-gradient(circle at 15% 15%, rgba(251, 192, 45, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(28, 37, 65, 0.8) 0%, transparent 55%);
-      background-attachment: fixed;
-    }
-
-    .dashboard-container {
-      width: 100%;
-      max-width: 620px;
-    }
-
-    .dashboard-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 32px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
-
-    /* Header */
-    .dashboard-header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .logo-small {
-      width: 52px;
-      height: 52px;
-      background: linear-gradient(135deg, #fbc02d, #d48806);
-      color: #0b132b;
-      font-weight: 800;
-      font-size: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 16px;
-      box-shadow: 0 6px 20px var(--gold-glow);
-      flex-shrink: 0;
-    }
-
-    .header-text h1 {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      color: var(--text-main);
-      line-height: 1.2;
-    }
-
-    .header-text p {
-      font-size: 13px;
-      color: var(--accent-gold);
-      font-weight: 600;
-      margin-top: 2px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    /* Welcome Banner */
-    .welcome {
-      margin-top: 24px;
-      background: linear-gradient(135deg, rgba(251, 192, 45, 0.08), rgba(255, 255, 255, 0.02));
-      border: 1px solid rgba(251, 192, 45, 0.25);
-      padding: 18px 20px;
-      border-radius: 18px;
-    }
-
-    .welcome p {
-      font-size: 13px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .welcome h2 {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--accent-gold);
-      margin-top: 4px;
-    }
-
-    /* Stat Cards Summary */
-    .points-container {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-top: 16px;
-    }
-
-    .point-card {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 16px;
-      border-radius: 18px;
-      background: var(--input-bg);
-      border: 1px solid var(--card-border);
-      transition: border-color 0.3s ease;
-    }
-
-    .point-card:hover {
-      border-color: rgba(251, 192, 45, 0.3);
-    }
-
-    .point-icon {
-      width: 42px;
-      height: 42px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 12px;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-
-    .point-info p {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    .point-info strong {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--accent-gold);
-      display: block;
-      margin-top: 2px;
-    }
-
-    /* Section & Menu Area */
-    .history-section {
-      background: var(--input-bg);
-      border-radius: 20px;
-      padding: 22px;
-      border: 1px solid var(--card-border);
-      margin-top: 24px;
-    }
-
-    .section-title h3 {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--accent-gold);
-    }
-
-    .section-title p {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 2px;
-      margin-bottom: 18px;
-    }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    @media (max-width: 480px) {
-      .menu-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Buttons */
-    .menu-btn {
-      width: 100%;
-      padding: 14px 16px;
-      border: 1px solid var(--btn-border);
-      border-radius: 14px;
-      background: var(--btn-bg);
-      color: var(--text-main);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      text-align: left;
-    }
-
-    .menu-btn-content {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .menu-btn .arrow {
-      font-size: 14px;
-      color: var(--text-muted);
-      transition: transform 0.25s ease, color 0.25s ease;
-    }
-
-    .menu-btn:hover {
-      background: var(--btn-bg-hover);
-      border-color: rgba(251, 192, 45, 0.4);
-      color: #ffffff;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    }
-
-    .menu-btn:hover .arrow {
-      color: var(--accent-gold);
-      transform: translateX(3px);
-    }
-
-    .menu-btn:active {
-      transform: translateY(0);
-    }
-
-    /* Danger / Logout Button */
-    .logout-button-danger {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: var(--danger-bg);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 24px;
-    }
-
-    .logout-button-danger:hover {
-      background: rgba(239, 68, 68, 0.25);
-      border-color: rgba(239, 68, 68, 0.5);
-      color: #ffffff;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2);
-    }
-
-    .logout-button-danger:active {
-      transform: translateY(0);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | LENTERA SMANTI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080e1c;--sidebar:#0d1728;--surface:#101a2d;--surface2:#16233a;--gold:#f5bd45;--gold2:#ffda83;--text:#f1f5f9;--muted:#8291a9;--border:rgba(255,255,255,.075);--green:#34d399;--red:#fb7185}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif}
+body{min-height:100vh;background:radial-gradient(ellipse at 75% 0%,rgba(245,189,69,.075),transparent 35%),var(--bg);color:var(--text)}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;flex-shrink:0;background:var(--sidebar);border-right:1px solid var(--border);padding:25px 17px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 25px;border-bottom:1px solid var(--border)}
+.logo{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#ffdc83,#d99522);color:#172033;font-size:23px;font-weight:800;box-shadow:0 5px 20px rgba(245,189,69,.2)}
+.brand h2{font-size:13px;letter-spacing:.4px}.brand p{font-size:9px;color:var(--gold);margin-top:4px;font-weight:800;letter-spacing:1.4px}
+.nav-label{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#63738c;margin:26px 10px 12px}
+nav{display:grid;gap:5px}
+.nav-item{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:10px;color:#a9b6c9;font-size:11px;font-weight:600;text-decoration:none;transition:.2s}
+.nav-item:hover,.nav-item.active{background:rgba(245,189,69,.09);color:var(--gold2)}
+.nav-icon{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.055);font-size:14px;flex-shrink:0}
+.sidebar-bottom{margin-top:auto;padding-top:20px}
+.admin-profile{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:12px;padding:11px}
+.admin-avatar{width:35px;height:35px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#f5bd45,#bd811c);color:#101827;font-weight:800}
+.admin-profile strong{display:block;font-size:11px;max-width:145px;overflow:hidden;text-overflow:ellipsis}.admin-profile small{display:block;color:var(--green);font-size:9px;margin-top:3px}
+.main{flex:1;min-width:0;padding:34px 40px;max-width:1500px;margin:0 auto;width:100%}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.topbar small{color:var(--muted);font-size:10px;letter-spacing:.6px}.topbar h1{font-size:23px;font-weight:800;margin-top:5px}
+.status-pill{padding:9px 13px;border:1px solid rgba(52,211,153,.2);background:rgba(52,211,153,.07);border-radius:30px;color:var(--green);font-size:9px;font-weight:800;letter-spacing:.5px}
+.welcome{position:relative;overflow:hidden;padding:29px;border-radius:18px;background:radial-gradient(circle at 90% 10%,rgba(255,218,131,.18),transparent 35%),linear-gradient(120deg,#1c2c46,#111e32);border:1px solid rgba(245,189,69,.18);margin-bottom:27px}
+.welcome:after{content:"L";position:absolute;right:40px;top:-48px;font-size:190px;font-weight:800;color:rgba(245,189,69,.045);pointer-events:none}
+.welcome-label{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:2px}
+.welcome h2{font-size:24px;margin-top:10px;font-weight:800}.welcome p{font-size:11px;line-height:1.7;color:#aab8cc;margin-top:8px;max-width:600px}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}.section-heading h3,.section-title h3{font-size:14px;font-weight:800}.section-heading p{color:var(--muted);font-size:9px;letter-spacing:1px}
+.points-container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.point-card{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:19px;transition:.22s}
+.point-card:hover{border-color:rgba(245,189,69,.35);transform:translateY(-2px)}
+.point-icon{width:45px;height:45px;border-radius:13px;display:grid;place-items:center;background:rgba(245,189,69,.1);font-size:20px;flex-shrink:0}
+.point-info p{color:var(--muted);font-size:10px;font-weight:600}.point-info strong{display:block;color:var(--gold);font-size:24px;margin-top:4px;font-weight:800}
+.history-section{margin-top:31px}.section-title{margin-bottom:16px}.section-title p{color:var(--muted);font-size:10px;margin-top:5px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.menu-btn{width:100%;min-height:92px;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;transition:.22s}
+.menu-btn-content{display:flex;align-items:center;gap:10px}.menu-btn:hover{background:var(--surface2);border-color:rgba(245,189,69,.45);transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.16)}
+.arrow{color:var(--muted);font-size:15px;transition:.2s}.menu-btn:hover .arrow{color:var(--gold);transform:translateX(3px)}
+.logout-button-danger{width:100%;padding:13px 16px;border-radius:12px;background:rgba(251,113,133,.07);color:var(--red);border:1px solid rgba(251,113,133,.2);font-size:11px;font-weight:800;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:23px}
+.logout-button-danger:hover{background:rgba(251,113,133,.16);border-color:var(--red)}
+.footer{border-top:1px solid var(--border);margin-top:30px;padding-top:17px;display:flex;justify-content:space-between;color:#64748b;font-size:9px}
+@media(max-width:1050px){.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main{padding:28px 24px}.sidebar{width:220px}}
+@media(max-width:650px){.layout{display:block}.sidebar{width:100%;padding:14px 15px;border-right:0;border-bottom:1px solid var(--border)}.brand{padding:0 0 12px;border:0}.nav-label,.sidebar-bottom{display:none}nav{display:flex;overflow-x:auto;gap:6px;padding-top:10px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}.nav-item{flex-shrink:0;margin:0;padding:7px 9px;background:rgba(255,255,255,.035);font-size:9px}.nav-icon{width:23px;height:23px;font-size:11px}.main{padding:22px 15px}.topbar{margin-bottom:21px}.topbar h1{font-size:19px}.status-pill{font-size:8px;padding:7px 9px}.welcome{padding:22px 18px}.welcome h2{font-size:20px}.welcome p{max-width:85%}.points-container{gap:9px}.point-card{padding:13px 10px;gap:9px}.point-icon{width:35px;height:35px;font-size:16px}.point-info p{font-size:9px}.point-info strong{font-size:20px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.menu-btn{min-height:80px;padding:12px;font-size:10px}.menu-btn-content{gap:7px}.footer{flex-direction:column;gap:7px}}
+@media(max-width:350px){.menu-grid{grid-template-columns:1fr}}
+</style>
 </head>
-
 <body>
-
-  <main class="dashboard-container">
-
-    <section class="dashboard-card">
-
-      <!-- Header -->
-      <header class="dashboard-header">
-        <div class="logo-small">L</div>
-        <div class="header-text">
-          <h1>LENTERA SMANTI</h1>
-          <p>Admin Panel</p>
-        </div>
-      </header>
-
-      <!-- Welcome Banner -->
-      <div class="welcome">
-        <p>Selamat datang kembali,</p>
-        <h2 id="adminUsername">Memuat...</h2>
-      </div>
-
-      <!-- Stat Cards -->
-      <div class="points-container">
-        <div class="point-card">
-          <div class="point-icon">👨‍🎓</div>
-          <div class="point-info">
-            <p>Total Siswa</p>
-            <strong id="totalSiswa">0</strong>
-          </div>
-        </div>
-
-        <div class="point-card">
-          <div class="point-icon">🏫</div>
-          <div class="point-info">
-            <p>Total Kelas</p>
-            <strong id="totalKelas">6</strong>
-          </div>
-        </div>
-      </div>
-
-      <!-- Menu Section -->
-      <section class="history-section">
-
-        <div class="section-title">
-          <h3>Menu Utama Admin</h3>
-          <p>Kelola seluruh operasional LENTERA SMANTI</p>
-        </div>
-
-        <div class="menu-grid">
-          <button type="button" class="menu-btn" onclick="window.location.href='admin-siswa.html'">
-            <span class="menu-btn-content">👨‍🎓 Data Siswa</span>
-            <span class="arrow">→</span>
-          </button>
-
-          <button type="button" class="menu-btn" onclick="window.location.href='admin-kelas.html'">
-            <span class="menu-btn-content">🏫 Data Kelas</span>
-            <span class="arrow">→</span>
-          </button>
-
-          <button type="button" class="menu-btn" onclick="window.location.href='admin-poin.html'">
-            <span class="menu-btn-content">🏆 Poin Siswa</span>
-            <span class="arrow">→</span>
-          </button>
-
-          <button type="button" class="menu-btn" onclick="window.location.href='admin-rekap.html'">
-            <span class="menu-btn-content">📊 Rekap Poin</span>
-            <span class="arrow">→</span>
-          </button>
-
-          <button type="button" class="menu-btn" onclick="window.location.href='admin-lulus.html'">
-            <span class="menu-btn-content">🎓 Data Siswa Lulus</span>
-            <span class="arrow">→</span>
-          </button>
-
-          <button type="button" class="menu-btn" onclick="window.location.href='admin-rank.html'">
-            <span class="menu-btn-content">🏅 Ranking Poin</span>
-            <span class="arrow">→</span>
-          </button>
-
-          <button type="button" class="menu-btn" onclick="window.location.href='admin-kenaikan.html'">
-            <span class="menu-btn-content">📈 Kenaikan Kelas</span>
-            <span class="arrow">→</span>
-          </button>
-
-          <button type="button" class="menu-btn" onclick="window.location.href='admin-siswa.html'">
-            <span class="menu-btn-content">🔄 Pindahkan Siswa</span>
-            <span class="arrow">→</span>
-          </button>
-
-          <button type="button" class="menu-btn" onclick="window.location.href='admin-guru.html'">
-            <span class="menu-btn-content">👨‍🏫 Akun Guru</span>
-            <span class="arrow">→</span>
-          </button>
-
-          <button type="button" class="menu-btn" onclick="window.location.href='download.html'">
-            <span class="menu-btn-content">📂 Link Download</span>
-            <span class="arrow">→</span>
-          </button>
-
-          <button type="button" class="menu-btn" onclick="window.location.href='admin-inbox.html'">
-            <span class="menu-btn-content">📨 Inbox Siswa</span>
-            <span class="arrow">→</span>
-          </button>
-
-          <button type="button" class="menu-btn" onclick="window.location.href='admin-vote.html'">
-  <span class="menu-btn-content">🗳️ Manajemen Vote</span>
-  <span class="arrow">→</span>
-</button>
-        </div>
-
-      </section>
-
-      <!-- Logout Button -->
-      <button type="button" id="logoutAdmin" class="logout-button-danger">
-        🚪 Keluar Akun
-      </button>
-
-    </section>
-
-  </main>
-
-  <script>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">L</div><div><h2>LENTERA SMANTI</h2><p>ADMINISTRATION</p></div></div>
+  <div class="nav-label">NAVIGASI UTAMA</div>
+  <nav>
+    <a href="admin.html" class="nav-item active"><span class="nav-icon">▦</span>Dashboard</a>
+    <a href="admin-siswa.html" class="nav-item"><span class="nav-icon">👨‍🎓</span>Data Siswa</a>
+    <a href="admin-kelas.html" class="nav-item"><span class="nav-icon">🏫</span>Data Kelas</a>
+    <a href="admin-poin.html" class="nav-item"><span class="nav-icon">🏆</span>Poin Siswa</a>
+    <a href="admin-rekap.html" class="nav-item"><span class="nav-icon">📊</span>Rekap Poin</a>
+    <a href="admin-rank.html" class="nav-item"><span class="nav-icon">🥇</span>Ranking Siswa</a>
+    <a href="admin-lulus.html" class="nav-item"><span class="nav-icon">🎓</span>Data Siswa Lulus</a>
+    <a href="admin-kenaikan.html" class="nav-item"><span class="nav-icon">📈</span>Kenaikan Kelas</a>
+    <a href="admin-guru.html" class="nav-item"><span class="nav-icon">👨‍🏫</span>Manajemen Guru</a>
+    <a href="download.html" class="nav-item"><span class="nav-icon">📂</span>Link Download</a>
+    <a href="admin-inbox.html" class="nav-item"><span class="nav-icon">📨</span>Inbox Siswa</a>
+    <a href="admin-vote.html" class="nav-item"><span class="nav-icon">🗳️</span>Manajemen Vote</a>
+  </nav>
+  <div class="sidebar-bottom"><div class="admin-profile"><div class="admin-avatar">A</div><div><strong id="sidebarAdmin">Administrator</strong><small>● Online</small></div></div></div>
+</aside>
+<main class="main">
+  <header class="topbar"><div><small>PORTAL ADMINISTRATOR / DASHBOARD</small><h1>Dashboard Overview</h1></div><div class="status-pill">● SYSTEM ONLINE</div></header>
+  <section class="welcome"><div class="welcome-label">LENTERA SMANTI • ADMIN PANEL</div><h2>Selamat datang, <span id="adminUsername">Memuat...</span> 👋</h2><p>Kelola seluruh sistem informasi siswa SMAN 3 Tebas melalui satu dashboard terintegrasi.</p></section>
+  <div class="section-heading"><h3>Ringkasan Sistem</h3><p>STATISTIK SEKOLAH</p></div>
+  <div class="points-container">
+    <div class="point-card"><div class="point-icon">👨‍🎓</div><div class="point-info"><p>Total Siswa Aktif</p><strong id="totalSiswa">0</strong></div></div>
+    <div class="point-card"><div class="point-icon">🏫</div><div class="point-info"><p>Total Kelas</p><strong id="totalKelas">6</strong></div></div>
+  </div>
+  <section class="history-section">
+    <div class="section-title"><h3>Manajemen Sekolah</h3><p>Pilih fitur yang ingin kamu kelola.</p></div>
+    <div class="menu-grid">
+      <button type="button" class="menu-btn" onclick="window.location.href='admin-siswa.html'"><span class="menu-btn-content">👨‍🎓 Data Siswa</span><span class="arrow">→</span></button>
+      <button type="button" class="menu-btn" onclick="window.location.href='admin-kelas.html'"><span class="menu-btn-content">🏫 Data Kelas</span><span class="arrow">→</span></button>
+      <button type="button" class="menu-btn" onclick="window.location.href='admin-poin.html'"><span class="menu-btn-content">🏆 Poin Siswa</span><span class="arrow">→</span></button>
+      <button type="button" class="menu-btn" onclick="window.location.href='admin-rekap.html'"><span class="menu-btn-content">📊 Rekap Poin</span><span class="arrow">→</span></button>
+      <button type="button" class="menu-btn" onclick="window.location.href='admin-lulus.html'"><span class="menu-btn-content">🎓 Data Siswa Lulus</span><span class="arrow">→</span></button>
+      <button type="button" class="menu-btn" onclick="window.location.href='admin-rank.html'"><span class="menu-btn-content">🏅 Ranking Poin Siswa</span><span class="arrow">→</span></button>
+      <button type="button" class="menu-btn" onclick="window.location.href='admin-kenaikan.html'"><span class="menu-btn-content">📈 Kenaikan Kelas</span><span class="arrow">→</span></button>
+      <button type="button" class="menu-btn" onclick="window.location.href='admin-siswa.html'"><span class="menu-btn-content">🔄 Pindahkan Siswa</span><span class="arrow">→</span></button>
+      <button type="button" class="menu-btn" onclick="window.location.href='admin-guru.html'"><span class="menu-btn-content">👨‍🏫 Manajemen Akun Guru</span><span class="arrow">→</span></button>
+      <button type="button" class="menu-btn" onclick="window.location.href='download.html'"><span class="menu-btn-content">📂 Link Download</span><span class="arrow">→</span></button>
+      <button type="button" class="menu-btn" onclick="window.location.href='admin-inbox.html'"><span class="menu-btn-content">📨 Inbox Siswa</span><span class="arrow">→</span></button>
+      <button type="button" class="menu-btn" onclick="window.location.href='admin-vote.html'"><span class="menu-btn-content">🗳️ Manajemen Vote</span><span class="arrow">→</span></button>
+    </div>
+  </section>
+  <button type="button" id="logoutAdmin" class="logout-button-danger">🚪 Keluar dari Dashboard</button>
+  <footer class="footer"><span>© 2026 LENTERA SMANTI</span><span>SMAN 3 TEBAS • ADMINISTRATION SYSTEM</span></footer>
+</main>
+</div>
+<script>
     const session = sessionStorage.getItem("lentera_admin_session");
 
     if (!session) {
@@ -463,7 +153,5 @@
 
     loadTotalSiswa();
   </script>
-
 </body>
-
 </html>
