@@ -11,15 +11,15 @@
 
   <style>
     :root {
-      --bg-dark: #0b132b;
-      --card-bg: #1c2541;
-      --accent-gold: #fbc02d;
-      --accent-gold-hover: #f57f17;
-      --gold-glow: rgba(251, 192, 45, 0.25);
+      --bg-dark: #080610;
+      --card-bg: #171222;
+      --accent-gold: #a78bfa;
+      --accent-gold-hover: #8b5cf6;
+      --gold-glow: rgba(167, 139, 250, 0.20);
       --text-main: #ffffff;
-      --text-muted: #94a3b8;
+      --text-muted: #b6accb;
       --border-color: rgba(255, 255, 255, 0.08);
-      --input-bg: rgba(11, 19, 43, 0.7);
+      --input-bg: rgba(8, 6, 16, 0.7);
       --danger-color: #ef4444;
       --success-color: #10b981;
     }
@@ -40,8 +40,8 @@
       align-items: flex-start;
       padding: 20px;
       background-image: 
-        radial-gradient(circle at 10% 20%, rgba(251, 192, 45, 0.06) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(28, 37, 65, 0.6) 0%, transparent 50%);
+        radial-gradient(circle at 10% 20%, rgba(167, 139, 250, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(23, 18, 34, 0.6) 0%, transparent 50%);
     }
 
     .container {
@@ -70,7 +70,7 @@
 
     /* Cards */
     .card {
-      background: rgba(11, 19, 43, 0.5);
+      background: rgba(8, 6, 16, 0.5);
       border-radius: 16px;
       padding: 20px;
       border: 1px solid var(--border-color);
@@ -92,7 +92,7 @@
     }
 
     .promotion-item {
-      background: rgba(28, 37, 65, 0.7);
+      background: rgba(23, 18, 34, 0.7);
       border: 1px solid var(--border-color);
       padding: 10px 14px;
       border-radius: 10px;
@@ -117,8 +117,8 @@
       padding: 13px;
       border: none;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-gold), #d48806);
-      color: #0b132b;
+      background: linear-gradient(135deg, var(--accent-gold), #8b5cf6);
+      color: #080610;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
@@ -128,9 +128,9 @@
     }
 
     .primary-button:hover {
-      background: linear-gradient(135deg, #ffd54f, var(--accent-gold));
+      background: linear-gradient(135deg, #c4b5fd, var(--accent-gold));
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(251, 192, 45, 0.4);
+      box-shadow: 0 6px 20px rgba(167, 139, 250, 0.35);
     }
 
     .primary-button:disabled {
@@ -190,6 +190,34 @@
       font-weight: 600;
       text-align: center;
     }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .logo-small {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      padding: 3px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f5eaff, #d8b4fe);
+      border: 1px solid rgba(245, 234, 255, .85);
+      box-shadow: 0 3px 12px rgba(167, 139, 250, .18);
+    }
+
+    .page-header h1 { margin-bottom: 4px; }
+
+    @media (min-width: 900px) {
+      body { padding: 28px 36px; }
+      .container { max-width: 1100px; padding: 34px; }
+      .promotion-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 
@@ -197,10 +225,15 @@
 
   <div class="container">
 
-    <h1>Kenaikan Kelas</h1>
-    <p>
-      Sistem akan memindahkan seluruh siswa aktif secara otomatis sesuai tingkat kelas.
-    </p>
+    <div class="page-header">
+      <img src="./logo-lentera.png" alt="Logo LENTERA" class="logo-small">
+      <div>
+        <h1>Kenaikan Kelas</h1>
+        <p>
+          Sistem akan memindahkan seluruh siswa aktif secara otomatis sesuai tingkat kelas.
+        </p>
+      </div>
+    </div>
 
     <div class="card">
       <h2>Alur Kenaikan</h2>
