@@ -638,6 +638,113 @@
 
     }
 
+  
+/* Tema hitam dan ungu gelap LENTERA — CSS dan logo saja */
+:root {
+  --bg-dark: #080610;
+  --card-bg: #171222;
+  --accent-gold: #a78bfa;
+  --accent-gold-hover: #8b5cf6;
+  --text-main: #f5f3ff;
+  --text-muted: #b6accb;
+  --border-color: rgba(196,181,253,.15);
+  --success: #34d399;
+  --danger: #fb7185;
+  --input-bg: #0d0916;
+}
+body {
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(circle at 10% 15%,rgba(109,40,217,.17),transparent 42%),
+    radial-gradient(circle at 90% 85%,rgba(76,29,149,.17),transparent 45%);
+  color: var(--text-main);
+}
+.header {
+  background: linear-gradient(135deg,#211832,#151020);
+  border-color: rgba(167,139,250,.24);
+  box-shadow: 0 15px 36px rgba(0,0,0,.38);
+}
+.lentera-inbox-logo {
+  display: block;
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  padding: 2px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: linear-gradient(145deg,#f5eaff,#d8b4fe);
+  border: 1px solid rgba(233,213,255,.95);
+  box-shadow: 0 3px 12px rgba(167,139,250,.28);
+}
+.header h1,.section-title,.profile span { color: #bda4ff; }
+.header p,.section-subtitle,label,.profile strong { color: var(--text-muted); }
+.profile,.section,.inbox-item {
+  background: #171222;
+  border-color: var(--border-color);
+  box-shadow: 0 10px 28px rgba(0,0,0,.25);
+}
+.back-button {
+  background: #211a30;
+  border-color: rgba(167,139,250,.2);
+  color: #eee7ff;
+}
+.back-button:hover { background: #2b2140; }
+input,textarea,select {
+  color: #f5f3ff;
+  background: #0d0916;
+  border-color: rgba(196,181,253,.18);
+}
+input:focus,textarea:focus,select:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(139,92,246,.18);
+}
+select option,.student-results { color: #f5f3ff; background: #171222; }
+.student-result { border-color: var(--border-color); }
+.student-result:hover { background: rgba(139,92,246,.15); }
+.student-result strong,.inbox-item-title { color: #f5f3ff; }
+.selected-student {
+  background: rgba(52,211,153,.09);
+  border-color: rgba(52,211,153,.25);
+}
+.selected-student strong { color: #6ee7b7; }
+.send-button {
+  color: #fff;
+  background: linear-gradient(135deg,#a78bfa,#6d28d9);
+  box-shadow: 0 4px 14px rgba(109,40,217,.25);
+}
+.send-button:hover { background: linear-gradient(135deg,#c4b5fd,#8b5cf6); }
+.message.success {
+  color: #6ee7b7;
+  background: rgba(52,211,153,.12);
+  border-color: rgba(52,211,153,.25);
+}
+.message.error {
+  color: #fda4af;
+  background: rgba(251,113,133,.12);
+  border-color: rgba(251,113,133,.25);
+}
+.inbox-item-text,.inbox-item-meta,.inbox-recipient span { color: #b6accb; }
+.inbox-recipient {
+  background: rgba(139,92,246,.09);
+  border-color: rgba(167,139,250,.2);
+}
+.inbox-recipient strong { color: #bda4ff; }
+.delete-message-button {
+  color: #fda4af;
+  background: rgba(251,113,133,.09);
+  border-color: rgba(251,113,133,.25);
+}
+.delete-message-button:hover {
+  background: rgba(251,113,133,.17);
+  border-color: rgba(251,113,133,.4);
+}
+.empty,.loading { color: #b6accb; }
+.empty { border-color: rgba(196,181,253,.2); }
+.footer { color: #8f84a5; }
+@media (max-width:600px) {
+  .lentera-inbox-logo { width: 62px; height: 62px; flex-basis: 62px; }
+}
+
   </style>
 
 </head>
@@ -652,9 +759,7 @@
 
     <div class="header-title">
 
-      <div class="header-icon">
-        📬
-      </div>
+      <img class="header-icon lentera-inbox-logo" src="logo-lentera.png" alt="Logo LENTERA SMANTI">
 
       <div>
 
