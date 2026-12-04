@@ -165,6 +165,82 @@
     .login-message.success {
       color: var(--success-color);
     }
+  
+    /* Tema hitam dan ungu gelap LENTERA — perubahan visual */
+    :root {
+      --bg-dark: #080610;
+      --card-bg: #171222;
+      --accent-gold: #a78bfa;
+      --accent-gold-hover: #8b5cf6;
+      --gold-glow: rgba(139, 92, 246, .24);
+      --text-main: #f5f3ff;
+      --text-muted: #b6accb;
+      --border-color: rgba(196, 181, 253, .15);
+      --input-bg: #0d0916;
+      --danger-color: #fb7185;
+      --success-color: #34d399;
+    }
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(109,40,217,.17), transparent 43%),
+        radial-gradient(circle at 88% 82%, rgba(76,29,149,.18), transparent 48%);
+    }
+    .card {
+      background: var(--card-bg);
+      border-color: rgba(167,139,250,.2);
+      box-shadow: 0 20px 42px rgba(0,0,0,.45);
+      backdrop-filter: none;
+    }
+    .login-role-icon {
+      display: block;
+      width: 92px;
+      height: 92px;
+      padding: 2px;
+      margin: 0 auto 12px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: linear-gradient(145deg,#f5eaff,#d8b4fe);
+      border: 1px solid rgba(233,213,255,.95);
+      box-shadow: 0 3px 12px rgba(167,139,250,.28);
+      line-height: normal;
+    }
+    .login-role p { color: #bda4ff; }
+    input:focus {
+      border-color: #a78bfa;
+      box-shadow: 0 0 0 3px rgba(139,92,246,.2);
+    }
+    .login-button {
+      background: linear-gradient(135deg,#a78bfa,#6d28d9);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(109,40,217,.28);
+    }
+    .login-button:hover {
+      background: linear-gradient(135deg,#c4b5fd,#8b5cf6);
+      box-shadow: 0 6px 20px rgba(139,92,246,.34);
+    }
+    .password-field { position: relative; width: 100%; }
+    .password-field input { padding-right: 48px; }
+    .password-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #c4b5fd;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .password-toggle:hover { background: rgba(167,139,250,.13); }
+    @media (max-width: 480px) {
+      .login-role-icon { width: 82px; height: 82px; }
+      .card { backdrop-filter: none; }
+    }
+
   </style>
 
 </head>
@@ -177,9 +253,7 @@
 
       <div class="login-role">
 
-        <div class="login-role-icon">
-          👨‍🏫
-        </div>
+        <img class="login-role-icon" src="logo-lentera.png" alt="Logo LENTERA SMANTI">
 
         <h1>
           LENTERA SMANTI
@@ -211,13 +285,16 @@
           Password
         </label>
 
-        <input
-          id="password"
-          type="password"
-          autocomplete="current-password"
-          placeholder="Masukkan password"
-          required
-        >
+        <div class="password-field">
+          <input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Masukkan password"
+            required
+          >
+          <button type="button" class="password-toggle" id="togglePassword" aria-label="Lihat password" aria-pressed="false">👁</button>
+        </div>
 
 
         <button
