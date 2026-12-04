@@ -1,1 +1,62 @@
-a
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CBT - LENTERA SMANTI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#080610; --card:#171222; --accent:#a78bfa; --accent-hover:#8b5cf6; --text:#f5f3ff; --muted:#b6accb; --border:rgba(255,255,255,.09); }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Plus Jakarta Sans',sans-serif; }
+    body { min-height:100vh; display:grid; place-items:center; padding:20px; color:var(--text); background:var(--bg); background-image:radial-gradient(circle at 15% 15%,rgba(167,139,250,.08),transparent 38%); }
+    .container { width:100%; max-width:620px; padding:28px; background:var(--card); border:1px solid var(--border); border-radius:22px; box-shadow:0 18px 45px rgba(0,0,0,.28); }
+    .header { display:flex; align-items:center; gap:13px; padding-bottom:20px; border-bottom:1px solid var(--border); }
+    .logo { width:48px; height:48px; flex:0 0 48px; object-fit:contain; padding:3px; border-radius:12px; background:linear-gradient(135deg,#f5eaff,#d8b4fe); border:1px solid rgba(245,234,255,.85); }
+    h1 { font-size:20px; font-weight:800; }
+    .subtitle { margin-top:4px; color:var(--muted); font-size:12px; }
+    .content { padding:34px 8px 12px; text-align:center; }
+    .icon { width:76px; height:76px; display:grid; place-items:center; margin:0 auto 20px; border:1px solid rgba(167,139,250,.22); border-radius:22px; background:rgba(167,139,250,.09); font-size:34px; }
+    .badge { display:inline-block; margin-bottom:14px; padding:7px 12px; color:var(--accent); background:rgba(167,139,250,.1); border:1px solid rgba(167,139,250,.2); border-radius:30px; font-size:10px; font-weight:800; letter-spacing:.7px; }
+    h2 { margin-bottom:10px; font-size:21px; font-weight:800; }
+    .description { max-width:440px; margin:0 auto; color:var(--muted); font-size:13px; line-height:1.8; }
+    .back-btn { display:inline-block; margin-top:28px; padding:12px 20px; color:#fff; background:var(--accent); border:0; border-radius:11px; font-size:12px; font-weight:800; cursor:pointer; }
+    .back-btn:hover { background:var(--accent-hover); }
+    @media(max-width:480px) { .container { padding:21px 17px; border-radius:18px; } .header { gap:10px; } .logo { width:42px; height:42px; flex-basis:42px; } h1 { font-size:17px; } h2 { font-size:19px; } .content { padding-top:28px; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <img src="./logo-lentera.png" alt="Logo LENTERA" class="logo">
+      <div>
+        <h1>CBT LENTERA SMANTI</h1>
+        <p class="subtitle">Computer Based Test</p>
+      </div>
+    </header>
+    <section class="content">
+      <div class="icon" aria-hidden="true">📝</div>
+      <span class="badge">DALAM PENGEMBANGAN</span>
+      <h2>Fitur CBT Segera Hadir</h2>
+      <p class="description">Fitur Computer Based Test (CBT) masih dalam tahap pengembangan. Fitur ini akan dirilis pada waktu mendatang. Nantikan pembaruan selanjutnya melalui LENTERA SMANTI.</p>
+      <button type="button" class="back-btn" onclick="window.location.href='admin.html'">← Kembali ke Admin</button>
+    </section>
+  </main>
+  <script>
+    // Validasi sesi admin LENTERA
+    const adminSession = sessionStorage.getItem("lentera_admin_session");
+    if (!adminSession) {
+      window.location.replace("admin-login.html");
+    } else {
+      try {
+        const adminData = JSON.parse(adminSession);
+        if (!adminData || !adminData.username) throw new Error("Sesi admin tidak valid.");
+      } catch (error) {
+        sessionStorage.removeItem("lentera_admin_session");
+        window.location.replace("admin-login.html");
+      }
+    }
+  </script>
+</body>
+</html>
